@@ -9,6 +9,7 @@ import {
   prepareLaunchStep,
   requestLaunchSignature,
   validateBundle,
+  verifyLaunchAccount,
   type LaunchBundle,
   type LaunchRecord,
 } from "./launch-controller";
@@ -129,22 +130,27 @@ export function Launch() {
         <span>Deployment owner</span>
         <code>{ELYSIUM_LAUNCH_OWNER}</code>
         <button
-          disabled={busy || !bundle}
+          disabled={busy}
           onClick={() =>
             run(async () => {
               await provider().request({ method: "eth_requestAccounts" });
               await ensureElysiumNetwork(provider());
-              await refresh();
+              if (bundle) await refresh();
+              else {
+                await verifyLaunchAccount(provider(), ELYSIUM_CHAIN_ID);
+                setConnected(true);
+              }
             })
           }
         >
           {connected ? "Refresh chain status" : "Connect deployment wallet"}
         </button>
+        {connected && <small role="status">Owner wallet connected on Elysium.</small>}
       </section>
       {bundle && (
         <>
           <p className="launch-cost">
-            Preparation estimate for all three: up to{" "}
+            Estimated maximum for both deployments:{" "}
             <strong>{formatEther(BigInt(bundle.maximumGasCostWei))} HYPE</strong>{" "}
             in fees. Each step gets a fresh estimate before signing. Use HYPE on
             Elysium.
@@ -273,14 +279,14 @@ export function Launch() {
               </section>
             ))}
           </div>
-          {states.length === 3 && states.every((s) => s === "verified") && (
+          {states.length === bundle.requests.length && states.every((s) => s === "verified") && (
             <section className="launch-notice">
-              <strong>All three deployments verified.</strong>
+              <strong>Both deployments verified.</strong>
               <p>
                 Return to this chat so the verified addresses can be connected
                 to the execution service. Agent permissions, funding and
                 activation are separate steps. Do not transfer funds to these
-                three infrastructure contracts.
+                two infrastructure contracts.
               </p>
             </section>
           )}

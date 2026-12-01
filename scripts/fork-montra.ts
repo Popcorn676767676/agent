@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { mkdir, writeFile } from "node:fs/promises";
 import { createHardhatRuntimeEnvironment } from "hardhat/hre";
 import {
   createPublicClient,
@@ -8,6 +9,8 @@ import {
   encodeFunctionData,
   http,
   isAddress,
+  isAddressEqual,
+  keccak256,
   parseAbi,
   parseEther,
   parseEventLogs,
@@ -74,6 +77,7 @@ if (!selected)
 const { token, hook } = selected;
 const compiled = await compile();
 const artifact = compiled["MontraExecution.sol"].MontraExecution;
+const factoryArtifact = compiled["AgentWallet.sol"].AgentWalletFactory;
 const privateKey = generatePrivateKey();
 const owner = privateKeyToAccount(privateKey);
 const hre = await createHardhatRuntimeEnvironment({
@@ -114,6 +118,24 @@ try {
   );
   assert(deployed.contractAddress);
   const address = deployed.contractAddress;
+  const deployedFactory = await receipt(
+    await wallet.deployContract({
+      abi: factoryArtifact.abi,
+      bytecode: `0x${factoryArtifact.evm.bytecode.object}`,
+      args: [address, address, ELYSIUM_CHAIN_ID],
+    }),
+  );
+  assert(deployedFactory.contractAddress);
+  for (const functionName of ["ponsFactory", "v4"] as const) {
+    assert(isAddressEqual(
+      await client.readContract({
+        address: deployedFactory.contractAddress,
+        abi: factoryArtifact.abi,
+        functionName,
+      }) as Address,
+      address,
+    ));
+  }
   const erc20 = parseAbi([
     "function approve(address,uint256) returns (bool)",
     "function balanceOf(address) view returns (uint256)",
@@ -309,6 +331,37 @@ try {
     );
   assert.equal(await client.getBalance({ address: agent }), 0n);
   assert.equal(await deposit(), 0n);
+  const upstream = Object.fromEntries(
+    await Promise.all(
+      Object.entries({ lens, router, hook }).map(async ([name, address]) => {
+        const code = await client.getCode({ address });
+        assert(code && code !== "0x");
+        return [name, { address, runtimeCodeHash: keccak256(code) }];
+      }),
+    ),
+  );
+  await mkdir("artifacts", { recursive: true });
+  await writeFile(
+    "artifacts/elysium-fork-evidence.json",
+    JSON.stringify(
+      {
+        chainId: ELYSIUM_CHAIN_ID,
+        blockNumber: blockNumber.toString(),
+        blockHash: block.hash,
+        token,
+        creationHashes: {
+          MontraExecution: keccak256(`0x${artifact.evm.bytecode.object}`),
+          AgentWalletFactory: keccak256(
+            `0x${factoryArtifact.evm.bytecode.object}`,
+          ),
+        },
+        upstream,
+        externalTransactionsSubmitted: false,
+      },
+      null,
+      2,
+    ) + "\n",
+  );
   console.log(
     `Elysium fork ${blockNumber} (${block.hash}): Montra HYPE swaps, ERC-4337 agent buy and sell, and owner withdrawal passed for ${token}.`,
   );
