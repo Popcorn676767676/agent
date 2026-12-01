@@ -2,13 +2,14 @@ import { DurableObject } from "cloudflare:workers";
 import { ELYSIUM_CHAIN_ID } from "../shared/network";
 import { liveRelease } from "../shared/live-release";
 import { heartbeat, type DB } from "../server/db";
-import { indexLiveOnce } from "../server/live-markets";
+import { indexLiveOnce, liveMarketStore } from "../server/live-markets";
 import {
   collectMarketsOnce,
   collectorAdapter,
 } from "../server/market-collector";
 import { rpcClient } from "../server/pons";
 import { withRpcReadBudget } from "../server/rpc-budget";
+import { logRangeLimit } from "../server/rpc-logs";
 import { serviceFailure } from "../server/service-diagnostics";
 import {
   suspendForRecovery,
@@ -57,7 +58,7 @@ export class ExecutionLoop extends DurableObject<Env> {
     ));
     let delay = intervals[lane];
     try {
-      await withRpcReadBudget(() => this.run(db, lane));
+      delay = (await withRpcReadBudget(() => this.run(db, lane))) ?? delay;
     } catch (error) {
       delay = 30000;
       await heartbeat(
@@ -96,7 +97,16 @@ export class ExecutionLoop extends DurableObject<Env> {
       const indexRpc = rpcClient(PONS_RPC_URL);
       if ((await indexRpc.getChainId()) !== ELYSIUM_CHAIN_ID)
         throw new Error("Elysium RPC is on the wrong chain");
-      await indexLiveOnce(db, indexRpc, 12n, 1000n, 150n);
+      const progress = await indexLiveOnce(
+        db,
+        indexRpc,
+        12n,
+        logRangeLimit(this.env.PONS_LOG_BLOCK_RANGE || "1000"),
+        150n,
+        liveMarketStore(db),
+        24,
+      );
+      if (progress && !progress.caughtUp) return 250;
     } else if (lane === "worker") {
       const signer = serviceFetch(this.env.SIGNER_SERVICE);
       if (live) {

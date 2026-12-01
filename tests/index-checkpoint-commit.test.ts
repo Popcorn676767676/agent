@@ -4,6 +4,40 @@ import { D1Conflict } from "../server/d1-db";
 import { liveMarketStore } from "../server/live-markets";
 import { heartbeat } from "../server/db";
 import { indexOnce } from "../server/indexer";
+import { FACTORY } from "../server/pons";
+
+it("resumes after a header-limited batch without dropping later events", async () => {
+  const { db } = await d1Fixture();
+  const hash = (n: bigint) => `0x${n.toString(16).padStart(64, "0")}`;
+  const client: any = {
+    getChainId: async () => 4663,
+    getBlockNumber: async () => 10n,
+    getBlock: async ({ blockNumber }: { blockNumber: bigint }) => ({
+      number: blockNumber,
+      hash: hash(blockNumber),
+      parentHash: hash(blockNumber - 1n),
+      timestamp: 1n,
+    }),
+    getLogs: async ({ fromBlock, toBlock }: { fromBlock: bigint; toBlock: bigint }) =>
+      [2n, 3n, 4n].filter((n) => n >= fromBlock && n <= toBlock).map((n) => ({
+        blockNumber: n,
+        blockHash: hash(n),
+        transactionHash: hash(n + 10n),
+        logIndex: 0,
+        address: FACTORY,
+        data: "0x",
+        topics: [],
+      })),
+  };
+  try {
+    await expect(indexOnce(db, client, 1n, 0n, 100n, 100n, 3)).resolves.toMatchObject({ caughtUp: false });
+    expect((await db.query("SELECT block_number FROM checkpoints WHERE name='pons'")).rows[0].block_number).toBe(3);
+    await expect(indexOnce(db, client, 1n, 0n, 100n, 100n, 3)).resolves.toMatchObject({ caughtUp: true });
+    expect((await db.query("SELECT block_number FROM chain_events ORDER BY block_number")).rows.map((r) => r.block_number)).toEqual([2, 3, 4]);
+  } finally {
+    await db.close();
+  }
+});
 
 it("overlapping runtimes finish one canonical range without a permanent failure", async () => {
   const {db}=await d1Fixture();

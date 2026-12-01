@@ -137,6 +137,7 @@ export async function indexOnce(
   confirmations = 12n,
   maxLogBlocks = 100n,
   batchBlocks = 100n,
+  headerLimit?: number,
 ) {
   if (
     maxLogBlocks < 1n ||
@@ -145,6 +146,8 @@ export async function indexOnce(
     batchBlocks > 10000n
   )
     throw new Error("Invalid RPC log block limit");
+  if (headerLimit !== undefined && (!Number.isInteger(headerLimit) || headerLimit < 2))
+    throw new Error("Invalid block header limit");
   const chain = await client.getChainId();
   if (chain !== 4663 && chain !== ELYSIUM_CHAIN_ID)
     throw new Error("Indexer RPC is on the wrong chain");
@@ -188,8 +191,8 @@ export async function indexOnce(
     return { caughtUp: true };
   }
   const window = batchBlocks - 1n;
-  const to = from + window < safe ? from + window : safe;
-  const factoryLogs = await logsInRanges(
+  let to = from + window < safe ? from + window : safe;
+  let factoryLogs = await logsInRanges(
     client,
     {
       address: factory,
@@ -257,7 +260,7 @@ export async function indexOnce(
     cache.set(token, id);
     poolIds.push(id);
   }
-  const logs = [...factoryLogs];
+  let logs = [...factoryLogs];
   const swapEvent = swapAbi.find((event) => event.type === "event")!;
   const groups: (() => Promise<any[]>)[] = [];
   // Group filters, not block coverage: fewer round trips publish the same
@@ -313,7 +316,7 @@ export async function indexOnce(
   const blocks = new Map<bigint, any>();
   // Preserve confirmed range anchors and every event-bearing block. Empty
   // historical blocks do not each require a separate RPC request and D1 row.
-  const required = [
+  let required = [
     ...new Set([
       from,
       to,
@@ -322,6 +325,14 @@ export async function indexOnce(
   ].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
   if (required.some((n) => n < from || n > to))
     throw new Error("RPC returned logs outside requested range");
+  // Workers have a per-invocation subrequest budget. Commit a canonical
+  // prefix of the fetched range and resume at the next block on the next tick.
+  if (headerLimit !== undefined && required.length > headerLimit) {
+    required = required.slice(0, headerLimit);
+    to = required.at(-1)!;
+    logs = logs.filter((log) => log.blockNumber === null || log.blockNumber <= to);
+    factoryLogs = factoryLogs.filter((log) => log.blockNumber === null || log.blockNumber <= to);
+  }
   // Shrink a dense range before fetching hundreds of block headers that cannot
   // fit in one atomic D1 commit. Empty ranges retain the large catch-up window.
   if (
@@ -341,6 +352,7 @@ export async function indexOnce(
       confirmations,
       maxLogBlocks,
       batchBlocks / 2n,
+      headerLimit,
     );
   for (let n = 0; n < required.length; n += 10) {
     const numbers = required.slice(n, n + 10);
@@ -541,6 +553,7 @@ export async function indexOnce(
         confirmations,
         maxLogBlocks,
         batchBlocks / 2n,
+        headerLimit,
       );
     throw error;
   }
