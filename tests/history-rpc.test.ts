@@ -295,6 +295,8 @@ it("honors Retry-After seconds and dates through nested transport errors", () =>
   ).toBe(10000);
   expect(retryAfterMs({ headers: { "retry-after": "invalid" } })).toBe(0);
   expect(rateLimited(new Error("rate limit exceeded"))).toBe(true);
+  expect(rateLimited({ code: -32005, details: "this RPC is busy; try again in a second" })).toBe(true);
+  expect(rateLimited({ code: -32005, details: "response size limit exceeded" })).toBe(false);
 });
 
 it("keeps a shared cooldown after exhausted retries, then recovers gradually", async () => {

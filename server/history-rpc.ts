@@ -120,6 +120,8 @@ export function rateLimited(error: unknown): boolean {
     if (
       current.status === 429 ||
       current.code === 429 ||
+      (current.code === -32005 &&
+        /\bthis RPC is busy; try again\b/i.test(String(current.details || current.message || ""))) ||
       /too many requests|rate[ _-]limit/i.test(
         String(
           current.details || current.shortMessage || current.message || "",
