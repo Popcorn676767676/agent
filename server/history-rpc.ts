@@ -349,47 +349,48 @@ export function montraIndexRpc(url: string, budget: ReturnType<typeof createRead
   });
 }
 
-export function withElysiumLogFallback(primary: PublicClient, fallback: PublicClient): PublicClient {
+export function withVerifiedElysiumLogs(primary: PublicClient, source: PublicClient): PublicClient {
   const checked = new Map<string, Promise<Hex | null>>();
   return {
     ...primary,
     getLogs: (async (args: Parameters<PublicClient["getLogs"]>[0]) => {
-      try {
-        return await primary.getLogs(args);
-      } catch (error) {
-        const from = args?.fromBlock;
-        const to = args?.toBlock;
-        if (!rateLimited(error) || typeof from !== "bigint" || typeof to !== "bigint" ||
-            from < 0n || to < from || to - from >= 10000n || args?.blockHash)
-          throw error;
+      const from = args?.fromBlock;
+      const to = args?.toBlock;
+      if (typeof from !== "bigint" || typeof to !== "bigint" ||
+          from < 0n || to < from || to - from >= 10000n || args?.blockHash)
+        throw new Error("Elysium logs require a bounded confirmed range");
+      const range = `${from}:${to}`;
+      let verified = checked.get(range);
+      if (!verified) {
+        verified = (async () => {
+          if (await source.getChainId() !== ELYSIUM_CHAIN_ID) return null;
+          let hash: Hex | null = null;
+          for (const blockNumber of new Set([from, to])) {
+            const [canonical, secondary] = await Promise.all([
+              primary.getBlock({ blockNumber }),
+              source.getBlock({ blockNumber }),
+            ]);
+            if (!canonical.hash || canonical.hash !== secondary.hash) return null;
+            hash = canonical.hash;
+          }
+          return hash;
+        })();
+        checked.set(range, verified);
+      }
+      const endHash = await verified;
+      if (!endHash) throw new Error("Elysium log source does not match the indexed chain");
+      for (let attempt = 0; ; attempt++) {
         try {
-          const range = `${from}:${to}`;
-          let verified = checked.get(range);
-          if (!verified) {
-            verified = (async () => {
-              if (await fallback.getChainId() !== ELYSIUM_CHAIN_ID) return null;
-              let hash: Hex | null = null;
-              for (const blockNumber of new Set([from, to])) {
-                const [canonical, secondary] = await Promise.all([
-                  primary.getBlock({ blockNumber }),
-                  fallback.getBlock({ blockNumber }),
-                ]);
-                if (!canonical.hash || canonical.hash !== secondary.hash) return null;
-                hash = canonical.hash;
-              }
-              return hash;
-            })();
-            checked.set(range, verified);
-          }
-          const endHash = await verified;
-          if (endHash) {
-            const logs = await fallback.getLogs(args);
-            if ((await fallback.getBlock({ blockNumber: to })).hash === endHash) return logs;
-          }
-        } catch {
-          // An unavailable fallback leaves the original rate-limit result intact.
+          const logs = await source.getLogs(args);
+          if ((await source.getBlock({ blockNumber: to })).hash !== endHash)
+            throw new Error("Elysium log source changed during the confirmed read");
+          return logs;
+        } catch (error) {
+          if (!rateLimited(error) || attempt >= 1) throw error;
+          const delay = Math.max(4000, retryAfterMs(error));
+          if (delay > 12000) throw error;
+          await new Promise((resolve) => setTimeout(resolve, delay));
         }
-        throw error;
       }
     }) as PublicClient["getLogs"],
   };

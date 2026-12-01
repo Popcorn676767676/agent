@@ -8,13 +8,11 @@ import {
   fallbackLogReads,
   IndexRpcError,
   fallbackContractReads,
-  withElysiumLogFallback,
+  withVerifiedElysiumLogs,
 } from "../server/history-rpc";
 import { serviceFailure } from "../server/service-diagnostics";
-it("uses fallback Elysium logs only when bounded ranges share both canonical endpoints", async () => {
-  const failure = { status: 429 };
+it("uses a second Elysium log source only when both canonical endpoints match", async () => {
   const primary = {
-    getLogs: vi.fn().mockRejectedValue(failure),
     getBlock: vi.fn().mockResolvedValue({ hash: "0x11" }),
   };
   const fallback = {
@@ -22,15 +20,15 @@ it("uses fallback Elysium logs only when bounded ranges share both canonical end
     getBlock: vi.fn().mockResolvedValue({ hash: "0x11" }),
     getLogs: vi.fn().mockResolvedValue([]),
   };
-  const client = withElysiumLogFallback(primary as any, fallback as any);
+  const client = withVerifiedElysiumLogs(primary as any, fallback as any);
   const range = { fromBlock: 10n, toBlock: 20n };
   await expect(client.getLogs(range)).resolves.toEqual([]);
   expect(fallback.getLogs).toHaveBeenCalledWith(range);
   expect(fallback.getBlock.mock.calls).toEqual([[{ blockNumber: 10n }], [{ blockNumber: 20n }], [{ blockNumber: 20n }]]);
 
   fallback.getBlock.mockResolvedValueOnce({ hash: "0x22" });
-  await expect(client.getLogs({ fromBlock: 21n, toBlock: 30n })).rejects.toBe(failure);
-  await expect(client.getLogs({ fromBlock: "latest", toBlock: "latest" })).rejects.toBe(failure);
+  await expect(client.getLogs({ fromBlock: 21n, toBlock: 30n })).rejects.toThrow("does not match");
+  await expect(client.getLogs({ fromBlock: "latest", toBlock: "latest" })).rejects.toThrow("bounded confirmed range");
   expect(fallback.getLogs).toHaveBeenCalledTimes(1);
 });
 
