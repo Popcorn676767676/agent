@@ -107,14 +107,15 @@ export class ExecutionLoop extends DurableObject<Env> {
         : rpcClient(indexUrl, budget);
       if ((await indexRpc.getChainId()) !== ELYSIUM_CHAIN_ID)
         throw new Error("Elysium RPC is on the wrong chain");
+      const logBlocks = logRangeLimit(this.env.PONS_LOG_BLOCK_RANGE || (montraRpc ? "1600" : "1000"));
       const progress = await indexLiveOnce(
         db,
         montraRpc && PONS_RPC_URL && PONS_RPC_URL !== indexUrl
           ? withElysiumLogFallback(indexRpc, rpcClient(PONS_RPC_URL, createLogPacedReadBudget(1100)))
           : indexRpc,
         12n,
-        logRangeLimit(this.env.PONS_LOG_BLOCK_RANGE || (montraRpc ? "480" : "1000")),
-        montraRpc ? 480n : 120n,
+        logBlocks,
+        montraRpc ? (logBlocks < 1600n ? logBlocks : 1600n) : 120n,
         liveMarketStore(db),
         montraRpc ? 240 : 8,
         montraRpc ? 90 : undefined,
