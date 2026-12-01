@@ -8,7 +8,7 @@ import {
   collectorAdapter,
 } from "../server/market-collector";
 import { rpcClient } from "../server/pons";
-import { montraIndexRpc } from "../server/history-rpc";
+import { montraIndexRpc, withElysiumLogFallback } from "../server/history-rpc";
 import { createLogPacedReadBudget, withRpcReadBudget } from "../server/rpc-budget";
 import { logRangeLimit } from "../server/rpc-logs";
 import { serviceFailure } from "../server/service-diagnostics";
@@ -109,13 +109,16 @@ export class ExecutionLoop extends DurableObject<Env> {
         throw new Error("Elysium RPC is on the wrong chain");
       const progress = await indexLiveOnce(
         db,
-        indexRpc,
+        montraRpc && PONS_RPC_URL && PONS_RPC_URL !== indexUrl
+          ? withElysiumLogFallback(indexRpc, rpcClient(PONS_RPC_URL, createLogPacedReadBudget(1100)))
+          : indexRpc,
         12n,
         logRangeLimit(this.env.PONS_LOG_BLOCK_RANGE || (montraRpc ? "480" : "1000")),
         montraRpc ? 480n : 120n,
         liveMarketStore(db),
-        montraRpc ? 60 : 8,
+        montraRpc ? 240 : 8,
         montraRpc ? 90 : undefined,
+        montraRpc ? 40 : undefined,
       );
       if (progress && !progress.caughtUp) return Math.max(250, logSpacing);
     } else if (lane === "worker") {

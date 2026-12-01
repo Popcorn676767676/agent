@@ -8,8 +8,32 @@ import {
   fallbackLogReads,
   IndexRpcError,
   fallbackContractReads,
+  withElysiumLogFallback,
 } from "../server/history-rpc";
 import { serviceFailure } from "../server/service-diagnostics";
+it("uses fallback Elysium logs only when bounded ranges share both canonical endpoints", async () => {
+  const failure = { status: 429 };
+  const primary = {
+    getLogs: vi.fn().mockRejectedValue(failure),
+    getBlock: vi.fn().mockResolvedValue({ hash: "0x11" }),
+  };
+  const fallback = {
+    getChainId: vi.fn().mockResolvedValue(99901),
+    getBlock: vi.fn().mockResolvedValue({ hash: "0x11" }),
+    getLogs: vi.fn().mockResolvedValue([]),
+  };
+  const client = withElysiumLogFallback(primary as any, fallback as any);
+  const range = { fromBlock: 10n, toBlock: 20n };
+  await expect(client.getLogs(range)).resolves.toEqual([]);
+  expect(fallback.getLogs).toHaveBeenCalledWith(range);
+  expect(fallback.getBlock.mock.calls).toEqual([[{ blockNumber: 10n }], [{ blockNumber: 20n }], [{ blockNumber: 20n }]]);
+
+  fallback.getBlock.mockResolvedValueOnce({ hash: "0x22" });
+  await expect(client.getLogs({ fromBlock: 21n, toBlock: 30n })).rejects.toBe(failure);
+  await expect(client.getLogs({ fromBlock: "latest", toBlock: "latest" })).rejects.toBe(failure);
+  expect(fallback.getLogs).toHaveBeenCalledTimes(1);
+});
+
 it("routes only index contract reads to an optional archive provider and keeps writes forbidden", async () => {
   const calls: {url:string; method:string}[]=[];
   vi.stubGlobal("fetch",vi.fn(async (url,options)=>{

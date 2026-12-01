@@ -1,5 +1,6 @@
 import { sharedReadBudget, createReadBudget } from "./rpc-budget";
-import { createPublicClient, http } from "viem";
+import { createPublicClient, http, type Hex, type PublicClient } from "viem";
+import { ELYSIUM_CHAIN_ID } from "../shared/network";
 
 type ReadRequest = { method: string; params?: any };
 type ReadTransport = (args: ReadRequest) => Promise<any>;
@@ -318,7 +319,8 @@ export function montraIndexRpc(url: string, budget: ReturnType<typeof createRead
       let nextHeaderBatch = 0;
       const headers = http(url, {
         ...settings,
-        batch: { batchSize: 10, wait: 10 },
+        // Montra accepts at most 50 calls per HTTP batch. Keep some headroom.
+        batch: { batchSize: 40, wait: 10 },
         fetchFn: async (request, init) => {
           const now = Date.now();
           const slot = Math.max(now, nextHeaderBatch);
@@ -345,4 +347,50 @@ export function montraIndexRpc(url: string, budget: ReturnType<typeof createRead
       };
     },
   });
+}
+
+export function withElysiumLogFallback(primary: PublicClient, fallback: PublicClient): PublicClient {
+  const checked = new Map<string, Promise<Hex | null>>();
+  return {
+    ...primary,
+    getLogs: (async (args: Parameters<PublicClient["getLogs"]>[0]) => {
+      try {
+        return await primary.getLogs(args);
+      } catch (error) {
+        const from = args?.fromBlock;
+        const to = args?.toBlock;
+        if (!rateLimited(error) || typeof from !== "bigint" || typeof to !== "bigint" ||
+            from < 0n || to < from || to - from >= 10000n || args?.blockHash)
+          throw error;
+        try {
+          const range = `${from}:${to}`;
+          let verified = checked.get(range);
+          if (!verified) {
+            verified = (async () => {
+              if (await fallback.getChainId() !== ELYSIUM_CHAIN_ID) return null;
+              let hash: Hex | null = null;
+              for (const blockNumber of new Set([from, to])) {
+                const [canonical, secondary] = await Promise.all([
+                  primary.getBlock({ blockNumber }),
+                  fallback.getBlock({ blockNumber }),
+                ]);
+                if (!canonical.hash || canonical.hash !== secondary.hash) return null;
+                hash = canonical.hash;
+              }
+              return hash;
+            })();
+            checked.set(range, verified);
+          }
+          const endHash = await verified;
+          if (endHash) {
+            const logs = await fallback.getLogs(args);
+            if ((await fallback.getBlock({ blockNumber: to })).hash === endHash) return logs;
+          }
+        } catch {
+          // An unavailable fallback leaves the original rate-limit result intact.
+        }
+        throw error;
+      }
+    }) as PublicClient["getLogs"],
+  };
 }

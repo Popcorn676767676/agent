@@ -49,6 +49,7 @@ export async function indexLiveOnce(
   store: DB = liveMarketStore(db),
   headerLimit?: number,
   filterLimit?: number,
+  headerBatchSize?: number,
 ) {
   const live = store;
   const chainId = await client.getChainId();
@@ -104,6 +105,7 @@ export async function indexLiveOnce(
     window,
     headerLimit,
     filterLimit,
+    headerBatchSize,
   );
 }
 

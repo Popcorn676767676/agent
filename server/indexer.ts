@@ -139,6 +139,7 @@ export async function indexOnce(
   batchBlocks = 100n,
   headerLimit?: number,
   filterLimit = 1000,
+  headerBatchSize = 10,
 ) {
   if (
     maxLogBlocks < 1n ||
@@ -151,6 +152,8 @@ export async function indexOnce(
     throw new Error("Invalid block header limit");
   if (!Number.isInteger(filterLimit) || filterLimit < 3 || filterLimit > 1000)
     throw new Error("Invalid RPC log filter limit");
+  if (!Number.isInteger(headerBatchSize) || headerBatchSize < 1 || headerBatchSize > 50)
+    throw new Error("Invalid RPC header batch size");
   const chain = await client.getChainId();
   if (chain !== 4663 && chain !== ELYSIUM_CHAIN_ID)
     throw new Error("Indexer RPC is on the wrong chain");
@@ -358,9 +361,10 @@ export async function indexOnce(
       batchBlocks / 2n,
       headerLimit,
       filterLimit,
+      headerBatchSize,
     );
-  for (let n = 0; n < required.length; n += 10) {
-    const numbers = required.slice(n, n + 10);
+  for (let n = 0; n < required.length; n += headerBatchSize) {
+    const numbers = required.slice(n, n + headerBatchSize);
     const batch = await Promise.all(
       numbers.map((blockNumber) => client.getBlock({ blockNumber })),
     );
