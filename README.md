@@ -1,10 +1,10 @@
-# LOOPI — Personal algorithmic trading agents
+# Runloom — Personal trading agents on Elysium
 
-**Public application:** [loopi.loopi-agent-studio.workers.dev](https://loopi.loopi-agent-studio.workers.dev). Cloudflare D1 now stores all application and execution state; Neon is disconnected. The old studio address redirects here. Wallet login, persistent settings and agent history work; trading contracts and live execution remain gated. See the current [launch handoff](docs/launch-handoff.md) for release evidence and limitations. `cloudflare:free:deploy` updates only the legacy handoff, not the main application.
+**Public studio:** [Runloom on Cloudflare](https://runloom-elysium.afterfill-elysium.workers.dev). Wallet sign-in and saved agents use the dedicated Runloom D1 database. The production studio runs on Cloudflare Workers without containers.
 
-An executable local application with a gated real-transaction execution path for the existing PONS v2 launchpad on Robinhood Chain. No launchpad, token issuance, natural-language trading parser, model SDK or inference service is included. Agent descriptions are metadata only.
+Runloom preserves the existing strategy rules and wallet limits and adds a native HYPE market adapter for Montra. The [local Elysium fork check](scripts/fork-montra.ts) covers token purchases, sales, agent-funded gas and owner withdrawal. Live trading remains gated on reviewed Elysium deployments and execution services.
 
-**This is not a completed production launch. Live signing is disabled by default.** The actual PONS curve-to-v4 lifecycle passed on a local Cancun fork; no external transaction was sent. Public-testnet verification, independent security review, production deployment and owner authorization remain outstanding. See [test results](docs/test-results.md), [protocol evidence](docs/pons-verification.md), [fork findings](docs/fork-verification.md), and the [activation checklist](docs/activation.md).
+The Runloom studio uses [wrangler.runloom.jsonc](wrangler.runloom.jsonc). The other Wrangler configurations and the Robinhood Chain deployment notes below describe the original LOOPI environment.
 
 ## Run locally
 
