@@ -1,0 +1,12 @@
+{
+  "observedAt": "2026-10-18T18:54:31.243Z",
+  "chainId": 4663,
+  "factory": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+  "startBlock": "26841846",
+  "blockHash": "0xad2287ac8e3bef23782c4692d0f9eb1fdc7240aade77f9325a58fcbbf4fbbe39",
+  "previousBlockHash": "0xb8b8ef5731410ce85958b0e6109d37bee8d7ecad1ae5bdca560de3b457b207f3",
+  "previousBlockCodeAbsent": true,
+  "firstBlockCodeHash": "0x89a27da6f703e0a7cdd4f233e7cb57604ff75b164530962d3ff7cf8483a67d84",
+  "method": "Archive code-presence binary search; adjacent block boundary and recorded runtime hash verified. No creation receipt fetched.",
+  "transactionsSent": 0
+}

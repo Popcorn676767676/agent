@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.data/
+artifacts/
+test-results/
+playwright-report/
+*.log
+.npm-cache/
+dist-server/
+cache/
+.wrangler/
+.dev.vars
+.dev.vars.*
+secrets/

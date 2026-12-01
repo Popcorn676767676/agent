@@ -1,0 +1,5 @@
+ALTER TABLE service_alerts ADD COLUMN IF NOT EXISTS telegram_sent_at TIMESTAMPTZ;
+ALTER TABLE service_alerts ADD COLUMN IF NOT EXISTS telegram_attempted_at TIMESTAMPTZ;
+ALTER TABLE service_alerts ADD COLUMN IF NOT EXISTS telegram_attempts INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE service_alerts ADD COLUMN IF NOT EXISTS telegram_error TEXT;
+INSERT INTO migrations(id) VALUES ('005') ON CONFLICT DO NOTHING;

@@ -1,0 +1,243 @@
+{
+  "observedAt": "2026-10-18T15:28:07.462Z",
+  "sources": {
+    "pons": "https://docs.ponsfamily.com/v2",
+    "network": "https://docs.robinhood.com/chain/connecting/"
+  },
+  "network": {
+    "rpc": "https://rpc.mainnet.chain.robinhood.com",
+    "chainId": 4663,
+    "blockNumber": "91875542",
+    "blockHash": "0xa16f9e99c60e03bc87cab560360a15ec896c26714e4f9a6bc1da39036def9553"
+  },
+  "liveTradingEnabled": false,
+  "contracts": {
+    "factory": {
+      "address": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+      "codePresent": true,
+      "codeBytes": 24177,
+      "runtimeCodeHash": "0x89a27da6f703e0a7cdd4f233e7cb57604ff75b164530962d3ff7cf8483a67d84",
+      "explorerVerified": true,
+      "explorerRuntimeMatchesRpc": true,
+      "explorerName": "PonsV2LaunchFactory",
+      "explorerUrl": "https://robinhoodchain.blockscout.com/api/v2/smart-contracts/0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e"
+    },
+    "memeHook": {
+      "address": "0xE5e702641Ea86F4ae6cC3cDaeD2B886f976Be044",
+      "codePresent": true,
+      "codeBytes": 15167,
+      "runtimeCodeHash": "0xc21b1e6c1b45403e81a581f22ed6d9c747997af1cfdac1b1dc9f4b1d346a10db",
+      "explorerVerified": true,
+      "explorerRuntimeMatchesRpc": true,
+      "explorerName": "PonsV2MemeHook",
+      "explorerUrl": "https://robinhoodchain.blockscout.com/api/v2/smart-contracts/0xE5e702641Ea86F4ae6cC3cDaeD2B886f976Be044"
+    },
+    "feeEscrow": {
+      "address": "0xd3AFEB2a57f70eF218Aa82451c51B2fb0416Ac9e",
+      "codePresent": true,
+      "codeBytes": 1932,
+      "runtimeCodeHash": "0xf25f75cfbc1637ba068dc34f69098fa4e8a80f8ee8fe7bf7820594e0b3fed2f1"
+    },
+    "buybackVault": {
+      "address": "0x42df2a798f82289E177311362e8f5ccC45c1219c",
+      "codePresent": true,
+      "codeBytes": 4602,
+      "runtimeCodeHash": "0x5de8480874faffefa539648f1a7d6c1e69b39da3fa34de22fc95eb7586aece03"
+    },
+    "launchLocker": {
+      "address": "0x267444D099b10fB5Ed7c3Cc7B7c767AdcA574952",
+      "codePresent": true,
+      "codeBytes": 1969,
+      "runtimeCodeHash": "0x58455f80b3773871d601a025e56ec27c71ab3bbb8e2ca6b17828954450742025"
+    },
+    "launchAndBuy": {
+      "address": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+      "codePresent": true,
+      "codeBytes": 4416,
+      "runtimeCodeHash": "0xed9065184519eaa24a22c2556403d5d8bbb230ff94dbc5c414cf5028e20e52e7"
+    },
+    "launchDeployer": {
+      "address": "0x3711ceA4feaDE896C913C68F01Eda97Cb06D1A42",
+      "codePresent": true,
+      "codeBytes": 20906,
+      "runtimeCodeHash": "0xeade22566c766377f6adfb99534f2772251efad9568642c0704a7051418e624c",
+      "explorerVerified": true,
+      "explorerRuntimeMatchesRpc": true,
+      "explorerName": "PonsV2LaunchDeployer",
+      "explorerUrl": "https://robinhoodchain.blockscout.com/api/v2/smart-contracts/0x3711ceA4feaDE896C913C68F01Eda97Cb06D1A42"
+    },
+    "graduationExecutor": {
+      "address": "0xC7819B64A1dAECD7eC19856d026cb14EfBd89046",
+      "codePresent": true,
+      "codeBytes": 4402,
+      "runtimeCodeHash": "0xf59f43072fdc50674bb88eabef0318906a803e4af2e9ff115239d53e50046e2a"
+    },
+    "graduationGuard": {
+      "address": "0xf5695117b99B6f6401e67d4195BD653628176C6C",
+      "codePresent": true,
+      "codeBytes": 2896,
+      "runtimeCodeHash": "0x6847e5d5df83bb7a51c5780302a5da9cfbdae60b7f7fa850f83ade5be816ecea"
+    },
+    "poolManager": {
+      "address": "0x8366a39CC670B4001A1121B8F6A443A643e40951",
+      "codePresent": true,
+      "codeBytes": 24009,
+      "runtimeCodeHash": "0xbd3881180b547f5fe817545743cfb4343e96b1bc6640dcd70c106b0066e95626",
+      "explorerVerified": true,
+      "explorerRuntimeMatchesRpc": true,
+      "explorerName": "PoolManager",
+      "explorerUrl": "https://robinhoodchain.blockscout.com/api/v2/smart-contracts/0x8366a39CC670B4001A1121B8F6A443A643e40951"
+    },
+    "positionManager": {
+      "address": "0x58daec3116aae6D93017bAAea7749052E8a04fA7",
+      "codePresent": true,
+      "codeBytes": 23877,
+      "runtimeCodeHash": "0xc873e135dc9aaec88489cfbad146b4cb49d6a32e0d80326377784b7ba17670b2"
+    },
+    "permit2": {
+      "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+      "codePresent": true,
+      "codeBytes": 9152,
+      "runtimeCodeHash": "0x5208783f52488f7d3493e5e38311ab707c1d75457fe472a19b0b4d57d66a7fca"
+    }
+  },
+  "factoryReads": {
+    "poolManager": "0x8366a39CC670B4001A1121B8F6A443A643e40951",
+    "positionManager": "0x58daec3116aae6D93017bAAea7749052E8a04fA7",
+    "permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+    "memeHook": "0xE5e702641Ea86F4ae6cC3cDaeD2B886f976Be044",
+    "feeEscrow": "0xd3AFEB2a57f70eF218Aa82451c51B2fb0416Ac9e",
+    "locker": "0x267444D099b10fB5Ed7c3Cc7B7c767AdcA574952",
+    "launchDeployer": "0x3711ceA4feaDE896C913C68F01Eda97Cb06D1A42",
+    "graduationExecutor": "0xC7819B64A1dAECD7eC19856d026cb14EfBd89046",
+    "graduationGuard": "0xf5695117b99B6f6401e67d4195BD653628176C6C",
+    "launchEnabled": true,
+    "launchConfigCount": "1",
+    "snipeTaxSeconds": "3",
+    "snipeTaxStartBps": "9900"
+  },
+  "blockers": [
+    "PONS official docs report no completed v2 security audit.",
+    "LOOPI wallet/operator contracts not deployed or funded.",
+    "No public testnet transaction round trip completed. Successful local fork is not production deployment evidence."
+  ],
+  "exampleLaunch": {
+    "token": "0x8567c14e7cD0AFdb41bf1b31e63E798850f59069",
+    "curve": "0xD15a88e00aD21F422f6F7A0FEf8dC0Dd444ccc7F",
+    "blockNumber": "91875542",
+    "launch": {
+      "token": "0x8567c14e7cD0AFdb41bf1b31e63E798850f59069",
+      "curve": "0xD15a88e00aD21F422f6F7A0FEf8dC0Dd444ccc7F",
+      "deployer": "0x0B87305B6C045B2362304b6cd56408beCa9929Ad",
+      "creatorFeeRecipient": "0x0B87305B6C045B2362304b6cd56408beCa9929Ad",
+      "pairToken": "0x0000000000000000000000000000000000000000",
+      "graduationThreshold": "4200000000000000000",
+      "poolFee": 0,
+      "tickSpacing": 200,
+      "creatorTaxBps": 100,
+      "buybackEnabled": false,
+      "phase": 0,
+      "sweptQuote": "0",
+      "sweptTokens": "0",
+      "sweptAt": "0",
+      "exists": true
+    },
+    "curveReads": {
+      "factory": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+      "token": "0x8567c14e7cD0AFdb41bf1b31e63E798850f59069",
+      "pairToken": "0x0000000000000000000000000000000000000000",
+      "feeBps": "100",
+      "creatorTaxBps": "100",
+      "getReserves": [
+        "2384084386336941066",
+        "704673043298294859032895930"
+      ],
+      "readyToGraduate": false,
+      "sellableTokens": "418958757584009144747181645",
+      "snipeTaxSeconds": "3",
+      "launchedAt": "1792337243"
+    },
+    "tokenReads": {
+      "launchFactory": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+      "curve": "0xD15a88e00aD21F422f6F7A0FEf8dC0Dd444ccc7F",
+      "decimals": 18
+    },
+    "sourceCompilationVerified": false,
+    "curveCode": {
+      "bytes": 10229,
+      "keccak256": "0x59112e6bd519afba776c46dfb781bc26fadc455ab74952d5a9989adf565ed6a2"
+    },
+    "tokenCode": {
+      "bytes": 3248,
+      "keccak256": "0xb33a3a1ce44b28f5588aa29271fae4ba3241294ac9713c1fb6c0ff282f408e83"
+    },
+    "factoryEvent": [
+      {
+        "blockNumber": "91875101",
+        "blockHash": "0x6c561e0d51901359dde65693227db51aeeedee0b0fd0166ef02bd3a32933bfa2",
+        "transactionHash": "0x4d57165eb159c8ae0f7501c43f2f73ba9163649daf075301566c974e4c1fba37",
+        "logIndex": 4,
+        "args": {
+          "token": "0x8567c14e7cD0AFdb41bf1b31e63E798850f59069",
+          "curve": "0xD15a88e00aD21F422f6F7A0FEf8dC0Dd444ccc7F",
+          "deployer": "0x0B87305B6C045B2362304b6cd56408beCa9929Ad",
+          "pairToken": "0x0000000000000000000000000000000000000000",
+          "launchConfigId": "0",
+          "graduationThreshold": "4200000000000000000"
+        }
+      }
+    ],
+    "provenanceVerified": true
+  },
+  "documentationDrift": {
+    "launchEnabled": {
+      "documentation": "Public launches closed",
+      "onchain": true
+    },
+    "snipeTaxSeconds": {
+      "documentation": 5,
+      "onchain": 3
+    },
+    "interpretation": "Documentation does not override live per-launch reads. These discrepancies require configuration-specific checks."
+  },
+  "abiEvidence": {
+    "factory": "config/abi/factory.json",
+    "memeHook": "config/abi/memeHook.json",
+    "launchDeployer": "config/abi/launchDeployer.json",
+    "poolManager": "config/abi/poolManager.json",
+    "curveMinimal": "config/abi/curve-documented-minimal.json"
+  },
+  "auditDisclosure": {
+    "source": "https://docs.ponsfamily.com/v2",
+    "observedDate": "2026-10-18",
+    "completedReportsVerified": false,
+    "teamsNamed": [
+      "SB Security",
+      "Dingbats",
+      "Pashov Audit Group"
+    ]
+  },
+  "hookCompatibility": {
+    "source": "config/abi/PonsV2MemeHook.sol",
+    "hookData": "0x",
+    "senderRestrictedForSwap": false,
+    "callbackRestrictedToPoolManager": true,
+    "afterSwapFeeOnUnspecifiedCurrency": true,
+    "requiresSettlementOfReturnedNetDelta": true,
+    "successfulRouteSimulation": true,
+    "simulationEvidence": "docs/fork-cancun-result.json",
+    "simulationScope": "local fork only; no external deployment or broadcast",
+    "simulationObservedAt": "2026-10-18T16:03:27.577Z",
+    "simulationBlock": "91896438",
+    "simulationBlockHash": "0xdd02e4e568d603fb5ed21e1b4983e04f60b4a7ebb61b1c09e68950d273716968"
+  },
+  "forkVerification": {
+    "success": true,
+    "chainId": 4663,
+    "block": "91896438",
+    "blockHash": "0xdd02e4e568d603fb5ed21e1b4983e04f60b4a7ebb61b1c09e68950d273716968",
+    "token": "0x92c937fda783e3ef1ed16879701CD2fF1457cca4",
+    "runtime": "Hardhat 3.20.0 EDR Cancun generic EVM",
+    "externalTransactionsSubmitted": false
+  }
+}

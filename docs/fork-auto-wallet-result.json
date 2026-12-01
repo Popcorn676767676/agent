@@ -1,0 +1,81 @@
+{
+  "observedAt": "2026-10-18T23:38:50.135Z",
+  "runtime": "Hardhat 3.20.0 EDR Cancun generic EVM",
+  "chainId": 4663,
+  "forkBlock": "92165317",
+  "forkBlockHash": "0x83d88421fb337cd3e06ea12bf33190fef4165f9cec9aa281a1bda7dbcfe7702b",
+  "token": "0x2D9594dF0153FbE2a13191411095Ab633f8B88eB",
+  "externalTransactionsSubmitted": false,
+  "success": true,
+  "checks": [
+    {
+      "name": "automatic discovery authorized at creation; no token allowlist call",
+      "passed": true
+    },
+    {
+      "name": "real curve buy",
+      "passed": true
+    },
+    {
+      "name": "real curve sell and allowance cleared",
+      "passed": true
+    },
+    {
+      "name": "pause, owner withdrawal, resume",
+      "passed": true
+    },
+    {
+      "name": "partial curve fill, refund and real v4 graduation",
+      "passed": true,
+      "details": {
+        "requested": "10000000000000000000",
+        "actualSpent": "4329397051520073882",
+        "localTransactionHash": "0xc5e60abb464ad504a93a351a44315dfbb54f8e18723940636463448e820b6b7a"
+      }
+    },
+    {
+      "name": "real v4 sell + quoter + exact hook fees + no retained funds",
+      "passed": true,
+      "details": {
+        "input": "71428571428571428060861257",
+        "output": "1056222222222222223",
+        "fee": "10888888888888888",
+        "creatorTax": "21777777777777777",
+        "hookEvent": {
+          "poolId": "0xf7b748049ada3bc1bb617440a1c4599765a43125c7e6d838b6688159bea75c3c",
+          "currency": "0x0000000000000000000000000000000000000000",
+          "feeAmount": "10888888888888888",
+          "taxAmount": "21777777777777777"
+        },
+        "localTransactionHash": "0xbeb3cdcf34e661b022a558970da733aca04146afddf2b3061d902a95d53bbd12"
+      }
+    },
+    {
+      "name": "real v4 buy + quoter + exact hook fees + no retained funds",
+      "passed": true,
+      "details": {
+        "input": "1000000000000000",
+        "output": "85872543883489344103031",
+        "fee": "885283957561745815495",
+        "creatorTax": "1770567915123491630990",
+        "hookEvent": {
+          "poolId": "0xf7b748049ada3bc1bb617440a1c4599765a43125c7e6d838b6688159bea75c3c",
+          "currency": "0x2D9594dF0153FbE2a13191411095Ab633f8B88eB",
+          "feeAmount": "885283957561745815495",
+          "taxAmount": "1770567915123491630990"
+        },
+        "localTransactionHash": "0xacb7e08a6e77eca1fc15b126374fd1ae00f74b020482daf508f80b9c76a75bad"
+      }
+    },
+    {
+      "name": "final owner withdrawal of ETH and token",
+      "passed": true
+    }
+  ],
+  "sourceSha256": {
+    "AutoAgentWallet.sol": "56f7840d09cfc404f5aad37c7a36dea9d5fc541e1b7ec6c3a467a5e590066cd9",
+    "AgentWallet.sol": "35c9ed9bf3d1a30f5ccfe8c2a7070319813d977f9712a1285aede939ad347dbe",
+    "PonsV4Executor.sol": "49ed818093d048782575f66d3e4a78b2b7b25cda36827c9b73d63689397d10af",
+    "PonsV4Quoter.sol": "e54b06243625660964ade8d9d3375d550922a41300ed10355774c5f95d83d05d"
+  }
+}

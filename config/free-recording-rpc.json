@@ -1,0 +1,8 @@
+{
+  "PONS_RPC_URL": "https://robinhood.drpc.org",
+  "PONS_INDEX_RPC_URL": "https://rpc.mainnet.chain.robinhood.com",
+  "PONS_ARCHIVE_RPC_URL": "https://rpc-robinhood.blockmachine.io",
+  "PONS_RPC_MIN_SPACING_MS": "250",
+  "AGENT_BUNDLER_URL": "https://public.pimlico.io/v2/4663/rpc",
+  "AGENT_BUNDLER_PROVIDER": "pimlico"
+}

@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS live_checkpoints (LIKE checkpoints INCLUDING ALL);
+CREATE TABLE IF NOT EXISTS live_chain_blocks (LIKE chain_blocks INCLUDING ALL);
+CREATE TABLE IF NOT EXISTS live_chain_events (LIKE chain_events INCLUDING ALL);
+CREATE TABLE IF NOT EXISTS live_markets (LIKE markets INCLUDING ALL);
+CREATE TABLE IF NOT EXISTS live_market_samples (LIKE market_samples INCLUDING ALL);
+CREATE TABLE IF NOT EXISTS live_transfers (LIKE transfers INCLUDING ALL);
+CREATE INDEX IF NOT EXISTS live_events_address_block ON live_chain_events(address,block_number);
+CREATE INDEX IF NOT EXISTS live_events_block ON live_chain_events(block_number);
+CREATE INDEX IF NOT EXISTS live_transfers_token_time ON live_transfers(token,at);
+INSERT INTO migrations(id) VALUES('006') ON CONFLICT DO NOTHING;

@@ -1,0 +1,164 @@
+/* Runloom palette, artwork and controls shared by all product screens. */
+:root,
+[data-theme="light"] {
+  --bg: #fffaf1;
+  --surface: #fffefa;
+  --card: #faf4ff;
+  --input: #faf6fc;
+  --text: #292047;
+  --muted: #5f5474;
+  --subtle: #695b7d;
+  --border: #e5d8ee;
+  --accent: #7144cb;
+  --focus: #6237ae;
+}
+
+.brand,
+.launch-brand,
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: -0.065em;
+  font-weight: 800;
+}
+
+.brand span {
+  font-size: clamp(22px, 3vw, 30px);
+}
+.runloom-mark {
+  display: block;
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+.footer-logo .runloom-mark {
+  width: 25px;
+  height: 25px;
+}
+.app-footer {
+  color: var(--muted);
+}
+.app-shell {
+  background: var(--bg);
+}
+.app-shell > header {
+  height: 76px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.app-shell > .preview-notice {
+  margin: 10px auto;
+  padding: 8px 14px;
+  width: calc(100% - 36px);
+  max-width: calc(var(--page-width) - 2 * var(--page-gutter));
+  font-size: 12px;
+}
+
+.app-shell .primary,
+.app-shell .ea-submit,
+.app-shell .admin-login button {
+  color: #fff;
+  border-color: #7144cb;
+  background: #7144cb;
+  box-shadow: 0 3px 0 #4b2a8f;
+}
+
+.app-shell .primary:not(:disabled):hover,
+.app-shell .ea-submit:not(:disabled):hover,
+.app-shell .admin-login button:not(:disabled):hover {
+  color: #fff;
+  border-color: #5c32b1;
+  background: #5c32b1;
+}
+
+.app-shell .wallet-button {
+  color: #443065;
+  border-color: var(--border);
+  background: #faf4ff;
+}
+.app-shell .connection-dot {
+  background: #4e8653;
+}
+
+.app-shell .panel,
+.app-shell .modal,
+.app-shell .ea-card,
+.app-shell .admin-stat,
+.app-shell .admin-login {
+  border-color: var(--border);
+  background-color: var(--surface);
+  box-shadow: 0 3px 0 #ede3ee88;
+}
+
+.app-shell .studio,
+.app-shell .approach-content {
+  border-color: var(--border);
+}
+.app-shell .studio {
+  background-color: #fff6e9;
+}
+.app-shell .portrait {
+  background: #f3e3ff url("/assets/runloom/threads.svg") center / 100px auto
+    repeat;
+  border: 1px solid #e3cef8;
+}
+.app-shell .portrait > .avatar {
+  object-fit: contain;
+  filter: none;
+}
+.app-shell .avatar:not(.custom),
+.app-shell .ea-character img,
+.preview-heading img {
+  image-rendering: pixelated;
+}
+.app-shell .ea-character img {
+  width: 96px;
+  height: 96px;
+  transform: none;
+}
+
+.app-shell .plan:nth-child(1) {
+  background: #faeeff;
+}
+.app-shell .plan:nth-child(2) {
+  background: #eef8ff;
+}
+.app-shell .plan:nth-child(3) {
+  background: #fff2e4;
+}
+.app-shell .plan:nth-child(4) {
+  background: #eff8e7;
+}
+.app-shell .plan:nth-child(5) {
+  background: #f8f1ff;
+}
+.app-shell .plan.selected {
+  border-color: #7144cb;
+  box-shadow: inset 0 0 0 1px #7144cb;
+}
+.app-shell .plan .plan-icon {
+  color: #6237ae;
+  background: #ffffffb0;
+}
+.app-shell .plan.selected .radio-mark {
+  border-color: #7144cb;
+}
+.app-shell .admin-total {
+  border-color: #d3e7c5;
+  background: #eff8e7;
+}
+.app-shell .ea-icon {
+  color: #6237ae;
+  background: #f3e3ff;
+}
+
+@media (max-width: 600px) {
+  .app-shell > header {
+    height: auto;
+  }
+  .runloom-mark {
+    width: 26px;
+    height: 26px;
+  }
+}

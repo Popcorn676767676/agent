@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-19T19:29:59.377Z",
+  "forkBlock": 92854557,
+  "externalTransactionsSubmitted": false,
+  "sourceSha256": "3332b6f915c88da9c4f0a65ddac23259feaddaa83d1befcc01499b8ec096920f",
+  "success": true,
+  "initialBalance": "220000000000000",
+  "order": "100000000000000",
+  "remainingBalance": "76296160560000",
+  "gasDeposit": "35471227080756",
+  "actualGas": "8232612359244",
+  "maximumGas": "43703839440000",
+  "tokens": "17617594223894148054754",
+  "operatorBalance": 0,
+  "validationRuleRegressionPassed": true
+}

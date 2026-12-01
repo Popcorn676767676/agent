@@ -1,0 +1,46 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "loopi",
+  "account_id": "6c4e2529b633191e7377f2324122c3ae",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-10-18",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "DB_BACKEND": "d1",
+    "EXECUTION_MODE": "standby",
+    "APP_ORIGIN": "https://loopi.loopi-agent-studio.workers.dev",
+    "BACKGROUND_ENABLED": "false",
+    "ENGINE_PREFLIGHT": "false",
+    "TELEGRAM_ALERTS_ENABLED": "false",
+    "PONS_CONFIRMATIONS": "12",
+    "PONS_START_BLOCK": "26841846",
+    "PONS_LOG_BLOCK_RANGE": "10",
+  },
+  "services": [{ "binding": "DATABASE_SERVICE", "service": "loopi-database" }],
+  "triggers": { "crons": ["* * * * *"] },
+  "containers": [
+    {
+      "class_name": "WebContainer",
+      "image": "./Dockerfile",
+      "max_instances": 1,
+      "instance_type": "basic",
+    },
+    {
+      "class_name": "EngineContainer",
+      "image": "./Dockerfile",
+      "max_instances": 1,
+      "instance_type": "basic",
+    },
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "WEB", "class_name": "WebContainer" },
+      { "name": "ENGINE", "class_name": "EngineContainer" },
+    ],
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["WebContainer", "EngineContainer"] },
+  ],
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
+}

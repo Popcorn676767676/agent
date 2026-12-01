@@ -1,0 +1,115 @@
+# Verification report — 18 October 2026
+
+## Dedicated RPC and bounded indexing
+
+The owner-supplied HTTPS RPC passed chain ID **4663**, current factory/hook/pool-manager runtime hashes, and archive state at the recorded fork block **91896438**. Direct log requests covering 1 and 10 blocks passed; 100-block requests failed. The endpoint credential remains in ignored `secrets/pons-rpc-url.txt`.
+
+The indexer now splits log transport into configurable inclusive ranges, while retaining the complete 100-block transactional indexing batch. `PONS_LOG_BLOCK_RANGE=10` is prepared for the execution backend. A hosted RPC read over 100 blocks split into 10-block subrequests passed. **18 affected tests passed** (RPC range boundaries, failed-subrange checkpoint preservation, worker recovery and hosting); final typecheck/build passed after correcting a test-only bigint annotation.
+
+Archive binary search located factory code first present at **26841846**, absent at **26841845**. Adjacent hashes and first-present runtime code match the recorded factory identity; see [boundary evidence](../config/pons-start-block.json). This provides the indexing start boundary for the recorded non-proxy/non-redeploying factory, not a fetched creation receipt. No current-head shortcut was used.
+
+These are bounded connectivity/capability checks. Full historical backfill from 26841846, its RPC quota/cost, sustainable indexing throughput and production recovery remain unverified. No backfill loop, signer or live execution was started. The public D1 studio remains unchanged.
+
+## Neon PostgreSQL provisioning
+
+The owner manually created the database and supplied its application connection string through an ignored local file. No Neon account/CLI authorization was used. `scripts/setup-neon.ts --apply` connected to PostgreSQL **180006**, verified the client TLS socket and certificate, applied migrations **001–004**, repeated migrations concurrently under PostgreSQL advisory locks, and verified transaction rollback with a temporary table. All checks passed; the secret-free report is `artifacts/neon-setup.json`. Typecheck also passed.
+
+The supplied connection was pooled; the script derives the documented direct Neon endpoint for the same database. An initial `pg_stat_ssl` assertion was unsuitable for Neon's proxy termination; the final check inspects the actual encrypted, certificate-authorized client socket. One connection attempt timed out before migration and succeeded on retry. TLS validation was never disabled.
+
+This provisions and checks the execution database only. It is not yet bound to a deployed execution backend. The public studio still uses D1. No user agents/sessions were migrated, no live jobs or wallet keys were created, and no transaction was signed. Backup restore, production load/recovery and remaining execution connections are still outstanding.
+
+## Execution launch preparation
+
+- **17 affected tests passed** across launch, signer/security and hosting boundaries (4.05 seconds). Four new checks cover missing execution prerequisites, unsafe signer transports, secret-free diagnostics and authenticated signer health with database-failure handling. No signature was requested by health checks.
+- Production build/typechecks passed. Worker-only dry-run passed for the separate `loopi.loopi-agent-studio.workers.dev` target. This does not build container images or deploy the paid backend; Docker remains unavailable.
+- Current public-chain identity verification passed at block **91970307**, matching recorded PONS runtime hashes. The factory creation-block explorer lookup was unavailable; no start block was invented.
+- Executor/quoter unsigned deployment requests compiled successfully. Nothing was signed or submitted. `check:launch` correctly reports unresolved execution configuration and manual acceptance, rather than treating a hosted D1 studio as a live engine.
+
+See [launch handoff](launch-handoff.md) for hosting costs, owner inputs and remaining migration/private-signer implementation work. The public site was not redeployed for these execution-only changes. No paid plan, real key or operator funding was introduced.
+
+## D1 authentication and cloud storage publication
+
+- Full local suite: **93 passed, 1 skipped**, 12 passing files, 86.12 seconds. Includes six real local-D1 integration tests for signature/replay/expiry, ownership, CSRF, atomic idempotency, concurrent configuration versions, logout, rate limiting and cleanup.
+- Two desktop/mobile browser scenarios against built React and real local D1 passed (11.5 seconds): signature login, save, reload, persisted sessions and blocked live activation.
+- Final application and Worker typechecks, production build and Cloudflare publication passed. Remote D1 migration completed successfully; version `5a7cdc4d-d66a-4a37-b664-9e2d15d30325` binds the actual database and hourly authentication cleanup.
+- **Public HTTPS/API verification passed**, resolving the earlier reachability blocker below. `scripts/check-cloud-studio.ts` verified actual signature authentication, single-use nonce rejection, persistent session, idempotent agent saving, edit/version/reload, unauthenticated access denial, live-execution rejection, archive and logout. The test uses an ephemeral unfunded wallet; its clearly labelled agent was archived.
+- **Two public browser checks passed** in Desktop Chrome and iPhone-sized Chromium using `scripts/check-cloud-browser.ts`: actual hosted UI/API, ephemeral wallet signature, secure session after reload, no horizontal overflow and logout. Desktop screenshot visually inspected. The first test attempt exposed a TSX serialization issue in the injected test-wallet fixture; using a literal initialization script fixed the harness without changing production code.
+
+This verifies deployed authentication and settings persistence, including actual signature verification within the current free Worker runtime. It is not a load/soak test or verification of quota headroom. Trading contracts, signer, execution services, public-testnet lifecycle and independent review remain outstanding. Older results below are historical runs and retain their original scope.
+
+## Free Cloudflare studio publication
+
+Application/Worker typechecks and production build passed. **19 relevant unit tests** passed (free-hosting boundaries, hosting security and wallet network), and **14 desktop/mobile browser tests** passed (29.3 seconds), including local draft persistence and prevention of wallet prompts in studio-only mode. Cloudflare free Worker dry-run and actual publication succeeded, version `8186dc56-e044-4ed0-a0e2-ba4f0dee99f7`. This did not deploy Containers or activate trading; see [the public studio scope](cloudflare.md#free-public-studio).
+
+Public HTTPS smoke checks are **blocked/unverified**: Cloudflare reports the version deployed at 100% and DNS resolves, but this workstation's HTTP clients receive TLS handshake errors/timeouts and the browser reports `ERR_SSL_VERSION_OR_CIPHER_MISMATCH`. No successful live UI/API response has been observed, and TLS validation was not bypassed. The 14 browser passes above were local tests, not evidence that the public URL is reachable.
+
+## Cloudflare preparation follow-up
+
+- Full local suite: **81 passed, 1 skipped** (85.23 seconds). After adding the TLS-downgrade and liveness regressions, all **16 affected hosting/API/persistence tests passed**. This covers 83 distinct passing tests across the two runs; the unchanged contract suite was not repeated for those final two additions.
+- **12 desktop/mobile browser tests passed** (25.3 seconds), against the local development service. These are not remote Cloudflare acceptance tests.
+- Final application and separate Cloudflare Worker TypeScript checks, Vite build and all five Node bundles passed.
+- **Wrangler Worker-only dry-run passed**, with both container bindings and Cron configuration. Full image dry-run is **blocked: Docker CLI/daemon unavailable**. No Cloudflare resources were published or created.
+- Local hosting preflight correctly reports missing origin, PostgreSQL/TLS, production RPC, deployment start block and valid manifest. No external credentials were supplied. No production connectivity checks were claimed.
+- Production startup now requires PostgreSQL, certificate validation and an exact HTTPS origin. Tests cover TLS URL downgrade prevention, mounted-secret conflicts, secret allowlisting, disabled signing, forwarded-header sanitization, migration lock routing and public liveness independent of trade readiness.
+
+The initial Cloudflare configuration deliberately hard-disables trading and excludes operator/signer secrets. See [Cloudflare setup and remaining acceptance tests](cloudflare.md). PostgreSQL concurrency/restore, deployed Containers/alarms, live signer transport, independent review and testnet verification remain blockers to a live release. A fresh full-tree audit after adding Wrangler still reports **38 advisories (1 low, 8 moderate, 24 high, 5 critical)**; see [updated audit JSON](dependency-audit/cloudflare-preparation.json). Runtime image scanning and mitigation of development-tool advisories remain outstanding.
+
+The updated local service was restarted, preserving the existing development database. HTTP smoke checks returned UI **200**, liveness **ok**, and live trading **blocked** with seven prerequisites outstanding. The local server remains running at `http://127.0.0.1:5173`.
+
+## Light-theme follow-up
+
+The owner's light-only design request is implemented globally, including wallet/review dialogs, inputs, alerts and avatar backgrounds. The theme toggle was removed. **12 desktop/mobile browser tests passed (24.4 seconds)** and the final production build/typecheck passed. Studio, review, detail and wallet dialog screenshots were visually inspected on both viewport sizes. The lime PNG's transparent corner alpha was checked as zero; [asset provenance and exact edit prompt](design.md#light-avatar-asset) are recorded separately. Trading logic was unchanged, so the contract/fork suites were not rerun for this visual change.
+
+## Wallet network connection follow-up
+
+The connection flow now requests `wallet_switchEthereumChain`, offers `wallet_addEthereumChain` for error 4902, and verifies the selected chain before requesting authentication. Network settings were rechecked against [official Robinhood documentation](https://docs.robinhood.com/chain/connecting/). Rejection, pending requests and unsupported switching produce actionable errors. A `chainChanged` logout completes before the new login; account/network changes during signing invalidate that login attempt.
+
+Follow-up validation: **7 network unit tests passed**, **12 desktop/mobile browser tests passed**, and **production build/typecheck passed**. Browser coverage includes adding an unknown network, switching a known network, actual chain-change callbacks, signature authentication and session persistence after reload. The development server remains running at the user's request. The original implementation results below remain a separate recorded verification run.
+
+The application has a real, gated execution path. The current contracts completed the real PONS curve-to-v4 lifecycle on a local fork. This is not a public deployment, public-testnet pass, security audit or guarantee of safe/profitable trading. All signed testing transactions stayed on local EVMs; no real-fund transaction or external deployment was submitted.
+
+## Automated results
+
+| Check                                    | Status                 | Observed result                                                                                                                                                                                                                                                                                                         |
+| ---------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TypeScript and production build          | **Passed**             | Final `npm run build`: strict typecheck, Vite web assets, bundled API/indexer/worker/signer.                                                                                                                                                                                                                            |
+| Solidity compilation                     | **Passed**             | Current wallet, wallet factory, executor, quoter and local test contracts compile; unsigned deployment requests prepared without broadcasting.                                                                                                                                                                          |
+| Full local suite                         | **Passed**             | `npm test`: **66 passed, 1 skipped**, 8 passing files, 84.02 seconds. Includes filesystem database close/reopen and exclusive-lock regression.                                                                                                                                                                          |
+| Final manifest-validation follow-up      | **Passed**             | **26 passed** across security, adapter, API and worker files after the final manifest parser change. This adds one new security test, for **67 distinct passing local tests** across the runs. The final production build also passed.                                                                                  |
+| Five strategy modules                    | **Passed**             | Deterministic eligibility, skips, exits, stale/missing data, integer sizing and metadata independence. Engineering fixtures do not calibrate profitability.                                                                                                                                                             |
+| Contract/security and local lifecycle    | **Passed**             | Ten actual local-EVM tests: owner/operator separation, withdrawals, replay, spending/min-output boundaries, recipient/call restrictions, allowances, callback attack, pause/revoke, curve/v4 settlement, quoter rollback and authenticated create/configure/fund/trade/reconcile/pause/withdraw.                        |
+| Worker/indexer/accounting                | **Passed**             | Concurrent durable job claims, expired lease recovery, idempotent fills, delayed/replaced/reverted states, RPC failure, event deduplication, reorg rollback and transfer-cohort holders. In-memory/PGlite tests are not a production PostgreSQL concurrency certification.                                              |
+| Authentication/API                       | **Passed**             | Single-use challenge, signature/domain/chain/expiry, origin/CSRF, ownership, configuration versioning, idempotent creation and blocked activation.                                                                                                                                                                      |
+| Browser                                  | **Passed**             | **8 passed**, Chromium desktop and iPhone-sized mobile: review cancellation/keyboard, wallet missing/rejected/wrong network, signed create/edit, repeated clicks, empty activity, disconnect, blocked activation and synthetic-lab labeling.                                                                            |
+| Visual inspection                        | **Passed**             | Actual desktop/mobile studio and detail screenshots inspected. Reference palette, large typography, avatar treatment and studio hierarchy implemented as responsive components. No horizontal overflow in tested viewports.                                                                                             |
+| Official-chain identity reads            | **Passed**             | Read-only RPC chain/bytecode checks and explorer ABI/runtime matching recorded in protocol evidence; `npm run verify:chain` passed.                                                                                                                                                                                     |
+| Cancun actual-protocol fork              | **Passed**             | **7 verification groups**, real curve buy/sell, pause/withdraw/resume, partial refund, graduation, real v4 buy/sell, exact quoter/fee checks and final withdrawals. [Machine-readable result](fork-cancun-result.json), [method and limits](fork-verification.md). Current contract source hashes match tested sources. |
+| Earlier Ganache network fork             | **Failed, superseded** | Historical public-RPC state unavailable; subsequent fresh fork reached Ganache's missing Cancun transient-storage support. The successful EDR runner resolves the EVM limitation. The old opt-in diagnostic remains skipped in the default suite.                                                                       |
+| Clean production dependency installation | **Passed**             | `npm ci --omit=dev --ignore-scripts` in an isolated directory installed 111 packages. Neither Ganache nor Hardhat was present. Docker itself was not run.                                                                                                                                                               |
+| Dependency advisory checks               | **Failed**             | Full tree: **38** advisories (1 low, 8 moderate, 24 high, 5 critical). `--omit=dev` still reports **30** bundled Ganache lockfile entries (1 low, 8 moderate, 17 high, 4 critical). Do not describe the repository as advisory-free.                                                                                    |
+
+Raw advisory reports are in [dependency-audit/all.json](dependency-audit/all.json) and [dependency-audit/omit-dev.json](dependency-audit/omit-dev.json). Every reported omit-dev vulnerability path is nested under `node_modules/ganache`; the clean runtime install excludes that development package. Keep local EVM tooling isolated from production and review/remediate development advisories before release. The Docker runtime stage installs only production dependencies, but the image has not been built or scanned here.
+
+Screenshots are generated under ignored `test-results/studio-desktop.png`, `studio-mobile.png`, and the agent-detail images. Browser tests use ephemeral generated wallet accounts and reject financial signing requests. Test database rows are local fixtures, never displayed as real trading history.
+
+The compiled app also passed a real startup smoke check: static HTML and the API were served, live readiness reported blocked, the persisted development database reopened, and graceful shutdown released its lock. The first ad hoc smoke assertion used an incorrect health-property name; after correcting that test assertion to the documented `status` field, the check passed.
+
+## Not run / unresolved
+
+| Check                                               | Status                        | Exact blocker                                                                                                                                                                            |
+| --------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Public-testnet lifecycle                            | **Not run**                   | No independently verified compatible PONS test deployment or authorized public-testnet deployment was supplied. Mainnet addresses cannot simply be reused.                               |
+| Mainnet LOOPI deployment and activation              | **Not run**                   | No owner authorization, deployed LOOPI factory/executor/quoter, reviewed activation manifest, funded agent wallet or real operator secret. Live signing remains disabled.                 |
+| Production PostgreSQL/multiple service hosts        | **Not run**                   | No deployed PostgreSQL/Docker infrastructure was available. Production locking, restore drills, service restarts and sustained load require a separate environment.                      |
+| Real restricted-signer service deployment           | **Not run**                   | No production key was injected and no financial signing was authorized. Source, authentication/rejection and recovery tests are present; production KMS/HSM integration is not included. |
+| Independent security audit                          | **Not run**                   | The code has not received independent wallet, signer, API or operational review. Self-tests do not establish production safety.                                                          |
+| Upstream audit completion                           | **Not verified as complete**  | Current official PONS v2 disclosure still describes unfinished audits/unaudited contracts. Recheck and assess reports before activation.                                                 |
+| Fixed historical fork replay                        | **Blocked on archive access** | Successful run recorded a fresh block/hash; the public RPC did not retain the earlier snapshot. A durable archive endpoint is needed to rerun that exact historical state.               |
+| External uptime alerts, backups and incident drills | **Not run**                   | Durable internal alerts/health endpoints and procedures exist; no external monitoring destination or infrastructure was provisioned.                                                     |
+| Strategy profitability / historical backtest        | **Not run**                   | Presets are explicitly uncalibrated. The Test lab is a synthetic decision fixture and is not claimed as historical performance.                                                          |
+
+## Development database incident
+
+An older backend watch process overlapped a manual API preview against the same embedded PGlite files. The resulting invalid checkpoint was preserved, not silently repaired or discarded, in `.data/postgres-diagnostic-20261018`. A fresh test database was created. The implementation now acquires an exclusive lock before opening PGlite, refuses concurrent opens, releases after clean close and avoids backend auto-restarts. Persistence and alert state survived the automated close/reopen regression. See [operations](operations.md) for stale-lock recovery and production PostgreSQL requirements.
+
+Use [the activation checklist](activation.md) for the remaining owner and operator actions. No supplied evidence authorizes live financial actions.

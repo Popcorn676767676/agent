@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS signer_requests (idempotency_key TEXT PRIMARY KEY, digest TEXT NOT NULL, raw_tx TEXT NOT NULL, hash TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS create_requests (owner TEXT NOT NULL, request_key TEXT NOT NULL, agent_id TEXT NOT NULL REFERENCES agents(id), PRIMARY KEY(owner,request_key));
+ALTER TABLE create_requests ADD COLUMN IF NOT EXISTS digest TEXT;
+ALTER TABLE fills ADD COLUMN IF NOT EXISTS fee_asset TEXT;
+ALTER TABLE fills ADD COLUMN IF NOT EXISTS fee_amount NUMERIC(78,0);
+INSERT INTO migrations(id) VALUES ('003') ON CONFLICT DO NOTHING;

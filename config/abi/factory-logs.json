@@ -1,0 +1,4237 @@
+{
+  "items": [
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x6c561e0d51901359dde65693227db51aeeedee0b0fd0166ef02bd3a32933bfa2",
+      "block_number": 91875101,
+      "block_timestamp": "2026-10-18T15:27:23Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x8567c14e7cD0AFdb41bf1b31e63E798850f59069"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xD15a88e00aD21F422f6F7A0FEf8dC0Dd444ccc7F"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x0B87305B6C045B2362304b6cd56408beCa9929Ad"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 4,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x0000000000000000000000008567c14e7cd0afdb41bf1b31e63e798850f59069",
+        "0x000000000000000000000000d15a88e00ad21f422f6f7a0fef8dc0dd444ccc7f",
+        "0x0000000000000000000000000b87305b6c045b2362304b6cd56408beca9929ad"
+      ],
+      "transaction_hash": "0x4d57165eb159c8ae0f7501c43f2f73ba9163649daf075301566c974e4c1fba37"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x37e6db10dd6bd201922305e7b35d1a6dc375f4af6641edb063b21bb531ab83de",
+      "block_number": 91875011,
+      "block_timestamp": "2026-10-18T15:27:14Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x20e8de4Eb45133Caf4831096Bc3586dC779aea8e"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xA57404D6b8cEC44BDC672DB56365Ad319f92a63d"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0xD8C30f316F9A0C92e5A79Db86feCED91c2348F06"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 41,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x00000000000000000000000020e8de4eb45133caf4831096bc3586dc779aea8e",
+        "0x000000000000000000000000a57404d6b8cec44bdc672db56365ad319f92a63d",
+        "0x000000000000000000000000d8c30f316f9a0c92e5a79db86feced91c2348f06"
+      ],
+      "transaction_hash": "0xb9f18137141edb519f981a75d6986dd04f86aa67febb405d44795e3540a455bc"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x8b6019cfb53ee73705173bd470e4ed59afeedf64de99147ac76b9920b48ea0cb",
+      "block_number": 91874870,
+      "block_timestamp": "2026-10-18T15:26:59Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0xA78774aCbaf0dAf5fA356E1b49F745A285CA205a"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xC83Fe8b815EDb27e77766046D998518Db22f73a7"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0xE7B6f090434Ef5a33C5bE15eeD715081B75F368b"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 4,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x000000000000000000000000a78774acbaf0daf5fa356e1b49f745a285ca205a",
+        "0x000000000000000000000000c83fe8b815edb27e77766046d998518db22f73a7",
+        "0x000000000000000000000000e7b6f090434ef5a33c5be15eed715081b75f368b"
+      ],
+      "transaction_hash": "0xa96d0921994d0d3682c0f12bf5acbbd6b85f1035b9cab697cbf482a9f751e4f9"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x6cc38c1a50c1e9b577b616248665c280444d4b107e254637d9a632db105b68ba",
+      "block_number": 91874469,
+      "block_timestamp": "2026-10-18T15:26:19Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x3eD0c67Bb88f9248e6D57c229d8730942626C12D"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0x563A84e169FaF55d4Ea01B3d9996e4547d2901B9"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x5A59DeF39C845079fA3ffc935423CFc5C7FB2162"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 4,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x0000000000000000000000003ed0c67bb88f9248e6d57c229d8730942626c12d",
+        "0x000000000000000000000000563a84e169faf55d4ea01b3d9996e4547d2901b9",
+        "0x0000000000000000000000005a59def39c845079fa3ffc935423cfc5c7fb2162"
+      ],
+      "transaction_hash": "0xb33f2658247efa0d99fa3b3796aa0599e6a6323b8a66712bcf5c38676234b8e7"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x97f82f3c296a531a1882105da4e9c250bcc789140fa07136836c8e3a20fcdd8c",
+      "block_number": 91874393,
+      "block_timestamp": "2026-10-18T15:26:11Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0xFd9588283AE2dCA659A5286b0fA66C9CF33D84b7"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0x4A1597b793A127d32766Ce95A8D9Ba305f6Bc90c"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x4733958c7590f5dF05f9d4D8A5479235180bB0fB"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 10,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x000000000000000000000000fd9588283ae2dca659a5286b0fa66c9cf33d84b7",
+        "0x0000000000000000000000004a1597b793a127d32766ce95a8d9ba305f6bc90c",
+        "0x0000000000000000000000004733958c7590f5df05f9d4d8a5479235180bb0fb"
+      ],
+      "transaction_hash": "0xa26e2bc7a19ea46b7905ed6b719a9610dec211bb09c76534361cf6134d82fc11"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0xded213bcc1c359f802297e39f18a25cb8e5199ddfbe8200048568292987b812b",
+      "block_number": 91874104,
+      "block_timestamp": "2026-10-18T15:25:42Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x0ee0e751A0c84c80DdcA1903880b6F1e3795F563"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xa5137c296fbbFAf31a02Af6b9Bd8c31A6C0c8048"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x2d4cCbB5F47c5381DD7084dD5b2C415C2B538bFd"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 36,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x0000000000000000000000000ee0e751a0c84c80ddca1903880b6f1e3795f563",
+        "0x000000000000000000000000a5137c296fbbfaf31a02af6b9bd8c31a6c0c8048",
+        "0x0000000000000000000000002d4ccbb5f47c5381dd7084dd5b2c415c2b538bfd"
+      ],
+      "transaction_hash": "0x9e2ee86e209de73d1816403d78202bda55b7a451a01b762e63357f33453886cd"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0xf77b7cbc4d96c292564b30cf0a376c06504a9daa96dadd7fd110dbdeb001d49b",
+      "block_number": 91873807,
+      "block_timestamp": "2026-10-18T15:25:12Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x927deE14c6b2e8f0813B59bd29a8e30abd0e56F0"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0x1C23e8b3Ff30B7a18112a08f7Fe5075B34b544A7"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x5F8aa40B5fbc13134420672704d52E5A00c23e47"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 50,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x000000000000000000000000927dee14c6b2e8f0813b59bd29a8e30abd0e56f0",
+        "0x0000000000000000000000001c23e8b3ff30b7a18112a08f7fe5075b34b544a7",
+        "0x0000000000000000000000005f8aa40b5fbc13134420672704d52e5a00c23e47"
+      ],
+      "transaction_hash": "0x59031d2807665ef8b0d147004289bdb93f5d4d0028274cf87db75422d2d8c6f6"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x7de4484f790b24fe724e7dcf283bce81ed1872f24a648f1b720a36d870f9f15b",
+      "block_number": 91873783,
+      "block_timestamp": "2026-10-18T15:25:10Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0xD65fBFC37ad2AB4a1948E2a7a9c9f3B8af7578d1"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0x6FaFA3c048F8eB6f206E1fAE36E9615043D723Ee"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x2d4cCbB5F47c5381DD7084dD5b2C415C2B538bFd"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 26,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x000000000000000000000000d65fbfc37ad2ab4a1948e2a7a9c9f3b8af7578d1",
+        "0x0000000000000000000000006fafa3c048f8eb6f206e1fae36e9615043d723ee",
+        "0x0000000000000000000000002d4ccbb5f47c5381dd7084dd5b2c415c2b538bfd"
+      ],
+      "transaction_hash": "0xa3c12b4050b316718a95c7624426ba06a13caf8003520daaa9265583728b346a"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0xa0e2a4f089c9b8eb47bab51261ee825dced0c6262df42e8d490a4640978ba35f",
+      "block_number": 91873583,
+      "block_timestamp": "2026-10-18T15:24:49Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x5ffDFd8681a7d24529F118e0B9f84aa3f83cB00a"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xd07664Da28CD235a9DB44d4a626F547A48833fb8"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x0a1cE4dF9670b819Eab9Cd1dcF7Aa7378B21595A"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 5,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x0000000000000000000000005ffdfd8681a7d24529f118e0b9f84aa3f83cb00a",
+        "0x000000000000000000000000d07664da28cd235a9db44d4a626f547a48833fb8",
+        "0x0000000000000000000000000a1ce4df9670b819eab9cd1dcf7aa7378b21595a"
+      ],
+      "transaction_hash": "0x60f188c53c35058c8a749101b49d1e9d5fcc2605fa70c3a69863d1ebd47be4b8"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0xd0094f171ad5838b5d9a62b28ef05c48a456b0f73a28de650b92c93b1ebf427d",
+      "block_number": 91873424,
+      "block_timestamp": "2026-10-18T15:24:33Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x8A7B0837fE7ed20a2b1a1d72a906e9f3E805BA0B"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0x988fefFB18cf6401222106bE6A4A570053d57d62"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x99d8901CC7d4941bB8C09Ed7962772bd894CE714"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 15,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x0000000000000000000000008a7b0837fe7ed20a2b1a1d72a906e9f3e805ba0b",
+        "0x000000000000000000000000988feffb18cf6401222106be6a4a570053d57d62",
+        "0x00000000000000000000000099d8901cc7d4941bb8c09ed7962772bd894ce714"
+      ],
+      "transaction_hash": "0x41792a3cada801bc1c64870ef644f2c4467004055d75f566ea4f92ff1e919f8a"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x0c6f19efc5c1635745fa879fff4695eae7e3b61f289ef8e6afa77f26e60517c2",
+      "block_number": 91873123,
+      "block_timestamp": "2026-10-18T15:24:02Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x0fBCb49EdBEaBA336869924a5999b4d88a39805E"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xb639cb0145f741e60d1a280e7CEd843c818b5733"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x99d8901CC7d4941bB8C09Ed7962772bd894CE714"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 9,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x0000000000000000000000000fbcb49edbeaba336869924a5999b4d88a39805e",
+        "0x000000000000000000000000b639cb0145f741e60d1a280e7ced843c818b5733",
+        "0x00000000000000000000000099d8901cc7d4941bb8c09ed7962772bd894ce714"
+      ],
+      "transaction_hash": "0x2051118b9a5a9e93e7bfc298ae18c4813e133a2ae5ff214d99f90040b0804498"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x565a4875cb3b5dbec7d6e8f439215ac3e8a9df8598ada33d97aba778ea22ccff",
+      "block_number": 91871887,
+      "block_timestamp": "2026-10-18T15:21:56Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0xb0954fCc41134035DeF9b0B500CCA7330DF18093"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xE37bc8a6f7A62798548B5b3e90032390Fd9D983b"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x85472b5E55efaD6cEd2dFCaf2f9B9d816cfc7eac"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 4,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x000000000000000000000000b0954fcc41134035def9b0b500cca7330df18093",
+        "0x000000000000000000000000e37bc8a6f7a62798548b5b3e90032390fd9d983b",
+        "0x00000000000000000000000085472b5e55efad6ced2dfcaf2f9b9d816cfc7eac"
+      ],
+      "transaction_hash": "0xe9a65ef86ecef3c32c05adb1bc33bc3e386ebe4c06360e42a9939bf3c6fabc2a"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x766a80c5f40e48280d06e325ae0798c0d93ce969559e68e804e16a4d70decae0",
+      "block_number": 91871649,
+      "block_timestamp": "2026-10-18T15:21:33Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x335623594aE3F4E3aA1ebdf53402AA74ccF96158"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0x7Cf6ccf9c2c20B5D20f04cb6DAB718b7f8825c3d"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0xDEE16294a34BAC6fCd462208725CD627c25Ff250"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 13,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x000000000000000000000000335623594ae3f4e3aa1ebdf53402aa74ccf96158",
+        "0x0000000000000000000000007cf6ccf9c2c20b5d20f04cb6dab718b7f8825c3d",
+        "0x000000000000000000000000dee16294a34bac6fcd462208725cd627c25ff250"
+      ],
+      "transaction_hash": "0x3591a98fbd768eae8d00245ff585db97a79576856a5b8cfd547e6743e76fd07d"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x5d8e0880b7aa63c837c493a326b34707e171378bec0d1479f6097cbb86d6687d",
+      "block_number": 91871104,
+      "block_timestamp": "2026-10-18T15:20:38Z",
+      "data": "0x0000000000000000000000005fc5360d0400a0fd4f2af552add042d716f1d168000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e2339a80",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0xC82A43f482487DFdafB5cd237cB30dceC389D859"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xAEc23455c18250e9dc5e2f62Eb43CF820324Fe3a"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x20E81C93666ba0aB1b563d82e8351Ca4209000AD"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "8090000000"
+          }
+        ]
+      },
+      "index": 7,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x000000000000000000000000c82a43f482487dfdafb5cd237cb30dcec389d859",
+        "0x000000000000000000000000aec23455c18250e9dc5e2f62eb43cf820324fe3a",
+        "0x00000000000000000000000020e81c93666ba0ab1b563d82e8351ca4209000ad"
+      ],
+      "transaction_hash": "0xf293e5693322217514c2bba492b6d9a55068b40adedf9eb7aedfcd3f9a5cdb27"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x28ba33bc68f3a60b5bcdbf6b9b57f3bf3ad01054b95f70039019266f670b539b",
+      "block_number": 91870479,
+      "block_timestamp": "2026-10-18T15:19:34Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0xE44d923d71Bc486AA166deD11070950Dd28D0A02"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0x91d80DE93493af1D92873EEa03c4EA12F6DBA71C"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0xE70F26e7a36FE82be19da5BBA84a25DD686349cF"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 16,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x000000000000000000000000e44d923d71bc486aa166ded11070950dd28d0a02",
+        "0x00000000000000000000000091d80de93493af1d92873eea03c4ea12f6dba71c",
+        "0x000000000000000000000000e70f26e7a36fe82be19da5bba84a25dd686349cf"
+      ],
+      "transaction_hash": "0x16549c2e738e7f366fca68fbc80b417734c2b6a9e872bd2e2a76369b4b30a32e"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x084462ca5d4f13a85d0c3386e16eaa32db2ab67d565c8efbf1fd086e516d42aa",
+      "block_number": 91870212,
+      "block_timestamp": "2026-10-18T15:19:07Z",
+      "data": "0x",
+      "decoded": {
+        "method_call": "CreatorFeeRecipientUpdated(address indexed token, address indexed previousRecipient, address indexed newRecipient)",
+        "method_id": "308c390e",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x3dE75320b14A01d075A9C5872a414f485d3D6e74"
+          },
+          {
+            "indexed": true,
+            "name": "previousRecipient",
+            "type": "address",
+            "value": "0x6e6AF946229896E6679D42B8002d3658AE1a0936"
+          },
+          {
+            "indexed": true,
+            "name": "newRecipient",
+            "type": "address",
+            "value": "0x16E99666CcDDBd910100A68f85CF8250E4881BeC"
+          }
+        ]
+      },
+      "index": 32,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0x6319141DCC29E7dCEaab6c4563Cca1Fb58e8cCe2",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": false,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x308c390ed1ab5873392818e036cabdf408bc8ad042fbaead3108954ff75ba980",
+        "0x0000000000000000000000003de75320b14a01d075a9c5872a414f485d3d6e74",
+        "0x0000000000000000000000006e6af946229896e6679d42b8002d3658ae1a0936",
+        "0x00000000000000000000000016e99666ccddbd910100a68f85cf8250e4881bec"
+      ],
+      "transaction_hash": "0xa6ee05b3797e4201fd15f64963b7b508ee10329b1b0c690276a63550cb3dc358"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x084462ca5d4f13a85d0c3386e16eaa32db2ab67d565c8efbf1fd086e516d42aa",
+      "block_number": 91870212,
+      "block_timestamp": "2026-10-18T15:19:07Z",
+      "data": "0x0000000000000000000000005fc5360d0400a0fd4f2af552add042d716f1d168000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e2339a80",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x3dE75320b14A01d075A9C5872a414f485d3D6e74"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xc068316d9D66D47C9b29b44AdA61D0C059A429A6"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x6e6AF946229896E6679D42B8002d3658AE1a0936"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "8090000000"
+          }
+        ]
+      },
+      "index": 13,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0x6319141DCC29E7dCEaab6c4563Cca1Fb58e8cCe2",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": false,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x0000000000000000000000003de75320b14a01d075a9c5872a414f485d3d6e74",
+        "0x000000000000000000000000c068316d9d66d47c9b29b44ada61d0c059a429a6",
+        "0x0000000000000000000000006e6af946229896e6679d42b8002d3658ae1a0936"
+      ],
+      "transaction_hash": "0xa6ee05b3797e4201fd15f64963b7b508ee10329b1b0c690276a63550cb3dc358"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x479478061134c641d1ab4dfd5046244bb2b9ec4760e0575efed22d787a7ae15a",
+      "block_number": 91870074,
+      "block_timestamp": "2026-10-18T15:18:55Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x604FC4d84d7e68B0099cE1257Aaa409a964a73b4"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0x29cc6548E2C29dA843c0F8a264A0fEf2A828ac75"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x18B6177B960005172F7CC9F6bE7C2b4d3E739b74"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 21,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x000000000000000000000000604fc4d84d7e68b0099ce1257aaa409a964a73b4",
+        "0x00000000000000000000000029cc6548e2c29da843c0f8a264a0fef2a828ac75",
+        "0x00000000000000000000000018b6177b960005172f7cc9f6be7c2b4d3e739b74"
+      ],
+      "transaction_hash": "0x58c5a1758aa271822a90f6bc9db2623a0e0dda061cf475970fd07811a6241949"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x996426c1afceb0e5665077669dcd5eb301d6de58ad60e0ad8eb20197fd3bca56",
+      "block_number": 91869915,
+      "block_timestamp": "2026-10-18T15:18:38Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x28cF64dF21DcB361B378D4ff6904aE81c154a635"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0x85dD08F9b03394Fd9f7162d1d6AD72e6862fcEDC"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x5DaCC027Eb28247e7b2B6121c1efE47bb6da067a"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 53,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x00000000000000000000000028cf64df21dcb361b378d4ff6904ae81c154a635",
+        "0x00000000000000000000000085dd08f9b03394fd9f7162d1d6ad72e6862fcedc",
+        "0x0000000000000000000000005dacc027eb28247e7b2b6121c1efe47bb6da067a"
+      ],
+      "transaction_hash": "0xdfbac926f278982eece4f1349dd2ac40b5e1f2f537dcd2cda0d5a7758c36ca01"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0xe7b347c81227b6d85a4927259466066db250432b365c1e0acbaaf0fe87d0a7d1",
+      "block_number": 91869362,
+      "block_timestamp": "2026-10-18T15:17:40Z",
+      "data": "0x0000000000000000000000004a0e65a3eccec6dbe60ae065f2e7bb85fae35eea0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003e9f9ed77cf340000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x83cAEA0B6a5df5C1D72BFCFf9DE2b78A319CDe3e"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xa0D4e3dE8C3683065Ed9653cAF299459b27287Ce"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0xf57673Fce31A89d5eFa3f1e03C24d9f56e7abAed"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x4a0E65A3EcceC6dBe60AE065F2e7bb85Fae35eEa"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "72200000000000000000"
+          }
+        ]
+      },
+      "index": 64,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x00000000000000000000000083caea0b6a5df5c1d72bfcff9de2b78a319cde3e",
+        "0x000000000000000000000000a0d4e3de8c3683065ed9653caf299459b27287ce",
+        "0x000000000000000000000000f57673fce31a89d5efa3f1e03c24d9f56e7abaed"
+      ],
+      "transaction_hash": "0x73e09821bf0e9afa89c172fc284a5c4ac9590e0a989ad543aca6d7b421f82908"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x50c65aaab0fbc2a4497423ffa8af0d07888354416e5a17b7e178c2fce1807205",
+      "block_number": 91868947,
+      "block_timestamp": "2026-10-18T15:16:58Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x162F1B06213e5254ed47fe423C776fEc7c7A9c59"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xD909fdb77aDbbE1966Bb2438337e898Ac810259c"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0xb616C51204082f128681Bfd9E71DC0485641900D"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 4,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x000000000000000000000000162f1b06213e5254ed47fe423c776fec7c7a9c59",
+        "0x000000000000000000000000d909fdb77adbbe1966bb2438337e898ac810259c",
+        "0x000000000000000000000000b616c51204082f128681bfd9e71dc0485641900d"
+      ],
+      "transaction_hash": "0xb23a6a0e437b8651615f24c0e02675e5443fded43a5ab392fde1e0fb3780f286"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0xd23c47c266af9aae0f23bff7b183adc09be2f3fc3165589c6bc792c6391e071f",
+      "block_number": 91868858,
+      "block_timestamp": "2026-10-18T15:16:49Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0xD9df3aA6BaaAe3b010aE415AA8C4Ac843eF1Bb76"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0x980C5EE696273bA14f3f4854A841253e78f896E7"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0xaCE0C11f8b76eFA2514948C4540434cc0B3d3b34"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 4,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x000000000000000000000000d9df3aa6baaae3b010ae415aa8c4ac843ef1bb76",
+        "0x000000000000000000000000980c5ee696273ba14f3f4854a841253e78f896e7",
+        "0x000000000000000000000000ace0c11f8b76efa2514948c4540434cc0b3d3b34"
+      ],
+      "transaction_hash": "0x5386dcf462f8ce2c0af2dec182a4b1484bd8dfa5387376bc665f30118fa676a0"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x109abc6d5de8913e7a40289387eaa443e993265c206f9b88ee80df631d5a01db",
+      "block_number": 91868516,
+      "block_timestamp": "2026-10-18T15:16:14Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x82FA6F8cd000c7930569D8D005a18AEBCC128e69"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xEd2A1FE11E63D9636C192DA841d55A58bD1C53fB"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x9b5AAACA49781B5d68E2AEFB6dC1e5Bb6CFa3f09"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 16,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x00000000000000000000000082fa6f8cd000c7930569d8d005a18aebcc128e69",
+        "0x000000000000000000000000ed2a1fe11e63d9636c192da841d55a58bd1c53fb",
+        "0x0000000000000000000000009b5aaaca49781b5d68e2aefb6dc1e5bb6cfa3f09"
+      ],
+      "transaction_hash": "0x122a6b2f1dfe7b07fbbfe81a2773a2544a4dd92f79987337cfed9b5353d63e9f"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0xf404fbf8a3d4138dea0eba38263e3a7f9293b8e605bc7230e850d2c3f865ad45",
+      "block_number": 91868012,
+      "block_timestamp": "2026-10-18T15:15:23Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x1a62639B66EeEb4E70642e7bBb38D3CAB67f736c"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0x08fFb0b2E4b4501297641F325051F709b8126fE1"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x5F732bd5BF6B8E6C047B253E06515Ab279571F95"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 14,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x0000000000000000000000001a62639b66eeeb4e70642e7bbb38d3cab67f736c",
+        "0x00000000000000000000000008ffb0b2e4b4501297641f325051f709b8126fe1",
+        "0x0000000000000000000000005f732bd5bf6b8e6c047b253e06515ab279571f95"
+      ],
+      "transaction_hash": "0x3df8a4b3fb9657440e3c0df80a61a077ec29bef5191259a5755c60f17aca84b6"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0xd2ddfa4ac10a6fa3ede14ed852f97e8eab75c90b0e206f0957668fd894868047",
+      "block_number": 91867606,
+      "block_timestamp": "2026-10-18T15:14:42Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x5b4c954cFBf9213538009249cD21C84c9Be7B326"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xD1bEE8c00041c5ea6f92AEad4Ce8e13103cDd5D2"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0xB9b4080ee5E800E041E9d2983b027afFC0A18Ee5"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 4,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x0000000000000000000000005b4c954cfbf9213538009249cd21c84c9be7b326",
+        "0x000000000000000000000000d1bee8c00041c5ea6f92aead4ce8e13103cdd5d2",
+        "0x000000000000000000000000b9b4080ee5e800e041e9d2983b027affc0a18ee5"
+      ],
+      "transaction_hash": "0x95124ac8bdce23aeed48ee5d88e0b8469727080f963b6bfe75ca52662540cdb0"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x1f59b3f884860c6b3d7f05d5fef5e1eaff5de6b4225a220a6ebbd48b4190b91c",
+      "block_number": 91866841,
+      "block_timestamp": "2026-10-18T15:13:24Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0xfcc5017820827A0e1B2292d0827877F69083ee58"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xF7238290Ad17f48f857e19D8Ce1124Ed2162E127"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0xBA2037ddD464a70CAadBDC8e1c62Fac6C54f5790"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 5,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x000000000000000000000000fcc5017820827a0e1b2292d0827877f69083ee58",
+        "0x000000000000000000000000f7238290ad17f48f857e19d8ce1124ed2162e127",
+        "0x000000000000000000000000ba2037ddd464a70caadbdc8e1c62fac6c54f5790"
+      ],
+      "transaction_hash": "0x8e20b9ff33fa10e62d11c7f2a25d7366df5f296de3965aa614b604449f9cb916"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x98f9a7c621c213c67b76fee421da88baf53c0d7fc612835c4123cbfaabbd36c3",
+      "block_number": 91866459,
+      "block_timestamp": "2026-10-18T15:12:46Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x2fcBAaEca7F382199F9FD07f2e216f09a7a02FBd"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0x8323cE16f67397993095B906C083AaDDa0a8d9bF"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0xeC18A4C3A8182978BeC6536277f6DB2175797111"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 6,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x0000000000000000000000002fcbaaeca7f382199f9fd07f2e216f09a7a02fbd",
+        "0x0000000000000000000000008323ce16f67397993095b906c083aadda0a8d9bf",
+        "0x000000000000000000000000ec18a4c3a8182978bec6536277f6db2175797111"
+      ],
+      "transaction_hash": "0xc7dcc403bd24c6172c0b5b8f74bb4c2b08275b8806ad4fc82445566a73d93f98"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0xf8ab50bddf9d152ef4249bbfda72fcea20a62f761015cec9b6eead8f4f881104",
+      "block_number": 91866116,
+      "block_timestamp": "2026-10-18T15:12:11Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x74C6cc19D21fDC507F3C17FA2Ee05Ebd333D709D"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xc32d59E449016dC83A9E06c44105060f373A5EA8"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x24193763D84dCbD5754FD36b7A21EfdfdcF8E9EA"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 4,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x00000000000000000000000074c6cc19d21fdc507f3c17fa2ee05ebd333d709d",
+        "0x000000000000000000000000c32d59e449016dc83a9e06c44105060f373a5ea8",
+        "0x00000000000000000000000024193763d84dcbd5754fd36b7a21efdfdcf8e9ea"
+      ],
+      "transaction_hash": "0x54dabe5ea4a41ac2bc6a06c2cb97df283a5dad6cab69ca89fdb63fac848096d7"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0xf3ae421e93f7253b188df20c7609277c0b90adba80a53e4b14fd8bc4bc51d1c6",
+      "block_number": 91865849,
+      "block_timestamp": "2026-10-18T15:11:44Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x20cFcbd0d26421007ad18be722dB00346D9a146e"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0x315666F5629ba03C3975F1728DDE5c1b8912703A"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x9499e2972CC8CA32D9F76E821ce7c6E38575AA22"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 5,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x00000000000000000000000020cfcbd0d26421007ad18be722db00346d9a146e",
+        "0x000000000000000000000000315666f5629ba03c3975f1728dde5c1b8912703a",
+        "0x0000000000000000000000009499e2972cc8ca32d9f76e821ce7c6e38575aa22"
+      ],
+      "transaction_hash": "0xda416698f36b34cafb022180b7761a025da659cdebbe827faddc7ae3d3f3a51e"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0xd82b5ae443f9a89ae05dd4af77a5bba3516c1b1bafc520f9d6fc62e9abd698c4",
+      "block_number": 91865804,
+      "block_timestamp": "2026-10-18T15:11:40Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0xc47dBd21c33E21BF50f90B4D5465e2FAd77f749C"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0x80C47Ab7f4BB2827C2e353b9F045690fD52236B2"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x46009b4f06d49Fcd61A400522FeCC612033caafb"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 4,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x000000000000000000000000c47dbd21c33e21bf50f90b4d5465e2fad77f749c",
+        "0x00000000000000000000000080c47ab7f4bb2827c2e353b9f045690fd52236b2",
+        "0x00000000000000000000000046009b4f06d49fcd61a400522fecc612033caafb"
+      ],
+      "transaction_hash": "0x817d8e90e9015551568e66f9014576352c9df7d2f920badb025008794b50b938"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0xfb2a356346d773bdf9f025d0052b0d90430f3dc55a732dc012c810c5c660746c",
+      "block_number": 91865613,
+      "block_timestamp": "2026-10-18T15:11:20Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0xE0386f8cFF0898719a2F05cb577f669D0Bd05936"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xc7E9D2Cbe80310CcCAf6dD5C3884a405DaA91241"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x0c998A3F2431284F26c054434f584165460D8E1a"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 4,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x000000000000000000000000e0386f8cff0898719a2f05cb577f669d0bd05936",
+        "0x000000000000000000000000c7e9d2cbe80310cccaf6dd5c3884a405daa91241",
+        "0x0000000000000000000000000c998a3f2431284f26c054434f584165460d8e1a"
+      ],
+      "transaction_hash": "0x739f6309d21a61f258f7e50216917cb3ee49f879afba59f47c1e018bc3bde031"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x46dec71234f736b37b3c8b6ca8a2dd8235f0e87127047bfd48b4f05a015684ce",
+      "block_number": 91865255,
+      "block_timestamp": "2026-10-18T15:10:44Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0xd4013501276839259E9f0494C76f7eb0196d011a"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0x38CF8b4DBFbD72c474f6C6172fDc9f4BAFD9E81A"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0xbc95B610603bbB1D949A352705789941E62cCfBa"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 5,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x000000000000000000000000d4013501276839259e9f0494c76f7eb0196d011a",
+        "0x00000000000000000000000038cf8b4dbfbd72c474f6c6172fdc9f4bafd9e81a",
+        "0x000000000000000000000000bc95b610603bbb1d949a352705789941e62ccfba"
+      ],
+      "transaction_hash": "0x7c684e15c143989bbd131e72e47813585ecee4f728dc2dbfe8347359f735805c"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0xc77423de403917f11f782c0560ecd288d0bc3cd6ec26bf1bb0b6155e693bf706",
+      "block_number": 91864816,
+      "block_timestamp": "2026-10-18T15:09:59Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0xd79117A90bbAc47B511645F1443690560958f6ba"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xAF662b73C500a534b887E36c32D421CB9Eb57623"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0xc4a1d79274E44a5EAc47Bec52b7368aAED8E8D82"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 25,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x000000000000000000000000d79117a90bbac47b511645f1443690560958f6ba",
+        "0x000000000000000000000000af662b73c500a534b887e36c32d421cb9eb57623",
+        "0x000000000000000000000000c4a1d79274e44a5eac47bec52b7368aaed8e8d82"
+      ],
+      "transaction_hash": "0xd37212eba5dc23259f4638d37768869f8365ea618b91193c247f2e1539a7b34f"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x9a911c7551d52370fbb587bca50deded3ed04ed2e63249cf03f6b834a14cb425",
+      "block_number": 91864711,
+      "block_timestamp": "2026-10-18T15:09:49Z",
+      "data": "0x0000000000000000000000005fc5360d0400a0fd4f2af552add042d716f1d168000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e2339a80",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0xfFA079E6E0901249D79dc508062E473243Acc041"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xAA01360d5EF0f28Daf5cf236CfAa65f0550bA2b1"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0xa752b7FF0d1df76967cE85F5C5fe2223B41FE0eC"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "8090000000"
+          }
+        ]
+      },
+      "index": 12,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xa752b7FF0d1df76967cE85F5C5fe2223B41FE0eC",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": false,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x000000000000000000000000ffa079e6e0901249d79dc508062e473243acc041",
+        "0x000000000000000000000000aa01360d5ef0f28daf5cf236cfaa65f0550ba2b1",
+        "0x000000000000000000000000a752b7ff0d1df76967ce85f5c5fe2223b41fe0ec"
+      ],
+      "transaction_hash": "0x22db5db10d582e4e35ac1ef8f7ace34fd8ff92661389420d7a43e43215f5584c"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0xd39fa3eb77f1b7ec102630cf185638aebaff4f3866024df58f4b940e8621ca99",
+      "block_number": 91864611,
+      "block_timestamp": "2026-10-18T15:09:39Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x24a36618516F264Bb83137688dCD79dF7CEE70D8"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0x1daEcbdD3e0FE516b08006788aFdc44eE0CD8CE7"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0xd2b65E0ea0A6D34f9278c66226954709f415A728"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 4,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x00000000000000000000000024a36618516f264bb83137688dcd79df7cee70d8",
+        "0x0000000000000000000000001daecbdd3e0fe516b08006788afdc44ee0cd8ce7",
+        "0x000000000000000000000000d2b65e0ea0a6d34f9278c66226954709f415a728"
+      ],
+      "transaction_hash": "0x952109abfabbc27c846f47733b4b6a2bb1de0b8b8d393ebd125b2e33ffa375b9"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x259414bb71a5af5039535cd0759f9832f45375633a269efed0a6c421dc076a3a",
+      "block_number": 91864223,
+      "block_timestamp": "2026-10-18T15:08:59Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x0dAa1e8e68B5E12Ab023bCad9b886D561b974455"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xB378896fEFd25958B7F58876eeE9fAf08C592326"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0xC9789C30F738c7a1eE01777aF0e53DE9a3EDcEE9"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 5,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x0000000000000000000000000daa1e8e68b5e12ab023bcad9b886d561b974455",
+        "0x000000000000000000000000b378896fefd25958b7f58876eee9faf08c592326",
+        "0x000000000000000000000000c9789c30f738c7a1ee01777af0e53de9a3edcee9"
+      ],
+      "transaction_hash": "0xfd329b619e2a53f9028bb270606023e866163e1fe8cce6a3f28de130c4fa4127"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0xe021cb8b1b62335eee5f3acfd7f4e27c7e362864eb788d605eddd49bd81b67d7",
+      "block_number": 91863910,
+      "block_timestamp": "2026-10-18T15:08:27Z",
+      "data": "0x000000000000000000000000d0601ce157db5bdc3162bbac2a2c8af5320d9eec00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000024150e39800400000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x7C26b0F788d6015047E4CBAE387f8120F1dF3ec4"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xa86F88bBB827da6A6e567cAc0d3950964CC308A3"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0xB9b4080ee5E800E041E9d2983b027afFC0A18Ee5"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "41600000000000000000"
+          }
+        ]
+      },
+      "index": 15,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x0000000000000000000000007c26b0f788d6015047e4cbae387f8120f1df3ec4",
+        "0x000000000000000000000000a86f88bbb827da6a6e567cac0d3950964cc308a3",
+        "0x000000000000000000000000b9b4080ee5e800e041e9d2983b027affc0a18ee5"
+      ],
+      "transaction_hash": "0x949fe71f5189c838a8bb15df0ecec4705bec0b78d98a22608181b2478a7e40b3"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x035ba26fb7e88470d32d5de51a4ae23ff89934bc03bf8636463d5ca01fb34e1d",
+      "block_number": 91862693,
+      "block_timestamp": "2026-10-18T15:06:23Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x69882974E2Bf761089FcfdA6b592C4AAC3BD168C"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xaeaff463C8404e269C8124a63c17D549C3A08458"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x9da6685aE9EC43076F0c031399760754E9d89c32"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 7,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x00000000000000000000000069882974e2bf761089fcfda6b592c4aac3bd168c",
+        "0x000000000000000000000000aeaff463c8404e269c8124a63c17d549c3a08458",
+        "0x0000000000000000000000009da6685ae9ec43076f0c031399760754e9d89c32"
+      ],
+      "transaction_hash": "0x37954d3c4b6f05f9779ea9e5688704bb5fd0cd6088a68a6e48001fd433531d30"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x9461e18185693c48478368c33830d3ce479e92cac169388146a8774a98482403",
+      "block_number": 91862164,
+      "block_timestamp": "2026-10-18T15:05:30Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x50CB6c179aC675244Be033Fc099644ad495fF693"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0x4FC66BCadF32Ee1A9b0cE7c067Adc00B5dCDB1ea"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x4e09350328a5f8bd6596D4E98D9713815544a7C2"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 5,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x00000000000000000000000050cb6c179ac675244be033fc099644ad495ff693",
+        "0x0000000000000000000000004fc66bcadf32ee1a9b0ce7c067adc00b5dcdb1ea",
+        "0x0000000000000000000000004e09350328a5f8bd6596d4e98d9713815544a7c2"
+      ],
+      "transaction_hash": "0x49cba13f86b30764d28399c4e8bfb36e9efedbc208b68980ccd3e5c503e156df"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x6d834c67f213199e22578c24aa8ab3c527a3ae5361a6c6c6082a3fafa315bb61",
+      "block_number": 91862082,
+      "block_timestamp": "2026-10-18T15:05:22Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x8a806bf0B6Cf1f4d3Bd94b0ceEBd31e0EF504A54"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0x930A4D5509B4927815AF1DCA53d0B9e02322F3f1"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x0a15dCeA67552248a4b1A3Da6861444A5F85f692"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 4,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x0000000000000000000000008a806bf0b6cf1f4d3bd94b0ceebd31e0ef504a54",
+        "0x000000000000000000000000930a4d5509b4927815af1dca53d0b9e02322f3f1",
+        "0x0000000000000000000000000a15dcea67552248a4b1a3da6861444a5f85f692"
+      ],
+      "transaction_hash": "0x65157bfe38804a8191242bfcd2abcd0e257628e95b945a6a57776cc715715d10"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x41772860b0d1f12538dfd5ef28d77342710b7007e3e108e3a8406f83e539ea0d",
+      "block_number": 91861539,
+      "block_timestamp": "2026-10-18T15:04:26Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x665815388FC4D3Af3dDdCbD2Ec056e6d15230846"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xee7700Cdb6132cc4702CADBC358E5055144668D5"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x2Be357036BBd3e117a34b042c1b77efEb991eDAc"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 4,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x000000000000000000000000665815388fc4d3af3dddcbd2ec056e6d15230846",
+        "0x000000000000000000000000ee7700cdb6132cc4702cadbc358e5055144668d5",
+        "0x0000000000000000000000002be357036bbd3e117a34b042c1b77efeb991edac"
+      ],
+      "transaction_hash": "0xb562dc0e47fc5008b75ed9075e877baff9405c75660ed34c5921709f4bead6a7"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0xca16e35a5449f25538ec6df66bd0144d3f757bd2d2b06c20cb53170e732f613d",
+      "block_number": 91860431,
+      "block_timestamp": "2026-10-18T15:02:34Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0xeE7985A614ADc9B82f591ec113993009F8df985E"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0x4fe9B0DBA3528A369793C6335B99D097E26355c4"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0xC4E3A77812eC0e7Db1B37599814592D0062ec5b4"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 9,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x000000000000000000000000ee7985a614adc9b82f591ec113993009f8df985e",
+        "0x0000000000000000000000004fe9b0dba3528a369793c6335b99d097e26355c4",
+        "0x000000000000000000000000c4e3a77812ec0e7db1b37599814592d0062ec5b4"
+      ],
+      "transaction_hash": "0x3e9f3645f4cd39c9eb372850daf974ed96fa588ab2aec2c6a2378c76a36f8d47"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x89a3f0522af4b0fc895d5a3abcb3ee89c01e5a6b6fa51f20b52d8ee84429047e",
+      "block_number": 91859388,
+      "block_timestamp": "2026-10-18T15:00:49Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x3058b707F174192dfAe734A17EeD62b51b06A529"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0x1232296e5842A6dcc89554BF2ad8dF3d0e2A7707"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x9da6685aE9EC43076F0c031399760754E9d89c32"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 24,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x0000000000000000000000003058b707f174192dfae734a17eed62b51b06a529",
+        "0x0000000000000000000000001232296e5842a6dcc89554bf2ad8df3d0e2a7707",
+        "0x0000000000000000000000009da6685ae9ec43076f0c031399760754e9d89c32"
+      ],
+      "transaction_hash": "0x7d18411edf5e9116e6784b4dc724c95a0e4a2d6d9b3be06a5181b55ea1a3b499"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0xf04eeab00d2de3b5ea2ca8d78651110370786e44fa616290feb83e5810658dda",
+      "block_number": 91859375,
+      "block_timestamp": "2026-10-18T15:00:47Z",
+      "data": "0x",
+      "decoded": {
+        "method_call": "CreatorFeeRecipientUpdated(address indexed token, address indexed previousRecipient, address indexed newRecipient)",
+        "method_id": "308c390e",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x130116CBE744772359e6872Ab6d46a335e3f0E61"
+          },
+          {
+            "indexed": true,
+            "name": "previousRecipient",
+            "type": "address",
+            "value": "0x7b444D22f099Fd238210161791dE26d16c3cEdf2"
+          },
+          {
+            "indexed": true,
+            "name": "newRecipient",
+            "type": "address",
+            "value": "0x2183d8B678E709b03Da99515d0853b990910B39e"
+          }
+        ]
+      },
+      "index": 56,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x308c390ed1ab5873392818e036cabdf408bc8ad042fbaead3108954ff75ba980",
+        "0x000000000000000000000000130116cbe744772359e6872ab6d46a335e3f0e61",
+        "0x0000000000000000000000007b444d22f099fd238210161791de26d16c3cedf2",
+        "0x0000000000000000000000002183d8b678e709b03da99515d0853b990910b39e"
+      ],
+      "transaction_hash": "0x3480c550eb855f977da1695cbd4b67d912375a72317208404481be237940cd4a"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0xde8a5c3cf689c5de68fc1915d21a2ad296c272aa292f856d273eaa41aa9fe663",
+      "block_number": 91859359,
+      "block_timestamp": "2026-10-18T15:00:46Z",
+      "data": "0x000000000000000000000000d0601ce157db5bdc3162bbac2a2c8af5320d9eec00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000024150e39800400000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x130116CBE744772359e6872Ab6d46a335e3f0E61"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xc6636225BFacAc21068164c7809A761c5D3C7B58"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x7b444D22f099Fd238210161791dE26d16c3cEdf2"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "41600000000000000000"
+          }
+        ]
+      },
+      "index": 10,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x000000000000000000000000130116cbe744772359e6872ab6d46a335e3f0e61",
+        "0x000000000000000000000000c6636225bfacac21068164c7809a761c5d3c7b58",
+        "0x0000000000000000000000007b444d22f099fd238210161791de26d16c3cedf2"
+      ],
+      "transaction_hash": "0xdf31b371b05c290858503db0edf74722bbbbd66e836a0ce9a021bbdd26afd0e7"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x2231bb1cf0da17f781d7d7a28a3823148f87f3dc2ab877792c8710f593665cb9",
+      "block_number": 91859321,
+      "block_timestamp": "2026-10-18T15:00:42Z",
+      "data": "0x",
+      "decoded": {
+        "method_call": "CreatorFeeRecipientUpdated(address indexed token, address indexed previousRecipient, address indexed newRecipient)",
+        "method_id": "308c390e",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x7962Ad61ed10d670a19D9783589bc41413109182"
+          },
+          {
+            "indexed": true,
+            "name": "previousRecipient",
+            "type": "address",
+            "value": "0x7b444D22f099Fd238210161791dE26d16c3cEdf2"
+          },
+          {
+            "indexed": true,
+            "name": "newRecipient",
+            "type": "address",
+            "value": "0x47dA4f8a6efd7526A1F1e4e6501A0ed52AF04860"
+          }
+        ]
+      },
+      "index": 2,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x308c390ed1ab5873392818e036cabdf408bc8ad042fbaead3108954ff75ba980",
+        "0x0000000000000000000000007962ad61ed10d670a19d9783589bc41413109182",
+        "0x0000000000000000000000007b444d22f099fd238210161791de26d16c3cedf2",
+        "0x00000000000000000000000047da4f8a6efd7526a1f1e4e6501a0ed52af04860"
+      ],
+      "transaction_hash": "0x9a2eff840c60148f962fb9592098c96fd8e6e7b34eade4096ed329965093a743"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0xef8e31756fd25c9f627832ee35f5574209d5269bcaef5d7bd73d85fd613d6fc5",
+      "block_number": 91859298,
+      "block_timestamp": "2026-10-18T15:00:40Z",
+      "data": "0x000000000000000000000000d0601ce157db5bdc3162bbac2a2c8af5320d9eec00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000024150e39800400000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x7962Ad61ed10d670a19D9783589bc41413109182"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xfADA48306B98A666987dcf57ad646054AAa0f6Ea"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x7b444D22f099Fd238210161791dE26d16c3cEdf2"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "41600000000000000000"
+          }
+        ]
+      },
+      "index": 8,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x0000000000000000000000007962ad61ed10d670a19d9783589bc41413109182",
+        "0x000000000000000000000000fada48306b98a666987dcf57ad646054aaa0f6ea",
+        "0x0000000000000000000000007b444d22f099fd238210161791de26d16c3cedf2"
+      ],
+      "transaction_hash": "0xebf6cef3e607d851e065c1d223a05ab3d4bd6ac820b127da6b5e3aa82899fd6e"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x716dc3d028de71d284951ee29fa9d065fe3ba7266f18b33000e7005b41f8affa",
+      "block_number": 91859270,
+      "block_timestamp": "2026-10-18T15:00:37Z",
+      "data": "0x",
+      "decoded": {
+        "method_call": "CreatorFeeRecipientUpdated(address indexed token, address indexed previousRecipient, address indexed newRecipient)",
+        "method_id": "308c390e",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0xa56fBf7424E28779D465B86D81C0Ce255Fd578Fc"
+          },
+          {
+            "indexed": true,
+            "name": "previousRecipient",
+            "type": "address",
+            "value": "0x7b444D22f099Fd238210161791dE26d16c3cEdf2"
+          },
+          {
+            "indexed": true,
+            "name": "newRecipient",
+            "type": "address",
+            "value": "0x346bb730d3A7Ff286EC9A9bfCF288bFbAC991d45"
+          }
+        ]
+      },
+      "index": 9,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x308c390ed1ab5873392818e036cabdf408bc8ad042fbaead3108954ff75ba980",
+        "0x000000000000000000000000a56fbf7424e28779d465b86d81c0ce255fd578fc",
+        "0x0000000000000000000000007b444d22f099fd238210161791de26d16c3cedf2",
+        "0x000000000000000000000000346bb730d3a7ff286ec9a9bfcf288bfbac991d45"
+      ],
+      "transaction_hash": "0xa633d5b36bd2f8b8f35c68747586c9418776a30361c8880508712055f8fcc500"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0xaac0f36a00f14e829e1544fa589286db19c30a3b04ed61fadb5d0bff61fbf7c9",
+      "block_number": 91859252,
+      "block_timestamp": "2026-10-18T15:00:35Z",
+      "data": "0x000000000000000000000000d0601ce157db5bdc3162bbac2a2c8af5320d9eec00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000024150e39800400000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0xa56fBf7424E28779D465B86D81C0Ce255Fd578Fc"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0x9cA9A344905A5D5649bE5aB7833c03C1dc433BE3"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x7b444D22f099Fd238210161791dE26d16c3cEdf2"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "41600000000000000000"
+          }
+        ]
+      },
+      "index": 6,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x000000000000000000000000a56fbf7424e28779d465b86d81c0ce255fd578fc",
+        "0x0000000000000000000000009ca9a344905a5d5649be5ab7833c03c1dc433be3",
+        "0x0000000000000000000000007b444d22f099fd238210161791de26d16c3cedf2"
+      ],
+      "transaction_hash": "0x75792ca3f1f5a8fd3d386952cc154ca1f787a02aa163f1a7989ec2642d092cdf"
+    },
+    {
+      "address": {
+        "ens_domain_name": null,
+        "hash": "0x7eD598BcEf8bd9Edd8C97A195C6d13f40801EC7e",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": "PonsV2LaunchFactory",
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "block_hash": "0x3a8f7b0a7cef30fdb2d05beab4f3581bfb4697b00f4fa14c90e8f64433978ff2",
+      "block_number": 91859238,
+      "block_timestamp": "2026-10-18T15:00:33Z",
+      "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003a4965bf58a40000",
+      "decoded": {
+        "method_call": "TokenLaunched(address indexed token, address indexed curve, address indexed deployer, address pairToken, uint256 launchConfigId, uint256 graduationThreshold)",
+        "method_id": "8d4aad49",
+        "parameters": [
+          {
+            "indexed": true,
+            "name": "token",
+            "type": "address",
+            "value": "0x62557B8696d20878702343a24bd08855999505B6"
+          },
+          {
+            "indexed": true,
+            "name": "curve",
+            "type": "address",
+            "value": "0xe94b5E2547C48c1409e8E5b63c8C3ae2E596048F"
+          },
+          {
+            "indexed": true,
+            "name": "deployer",
+            "type": "address",
+            "value": "0x776aC55339a61b24A163F31C4be4716fFD45904d"
+          },
+          {
+            "indexed": false,
+            "name": "pairToken",
+            "type": "address",
+            "value": "0x0000000000000000000000000000000000000000"
+          },
+          {
+            "indexed": false,
+            "name": "launchConfigId",
+            "type": "uint256",
+            "value": "0"
+          },
+          {
+            "indexed": false,
+            "name": "graduationThreshold",
+            "type": "uint256",
+            "value": "4200000000000000000"
+          }
+        ]
+      },
+      "index": 8,
+      "smart_contract": {
+        "ens_domain_name": null,
+        "hash": "0xe33E9E479dF8802cb0866d5d05258bEc4cF62948",
+        "implementations": [],
+        "is_contract": true,
+        "is_scam": false,
+        "is_verified": true,
+        "metadata": null,
+        "name": null,
+        "private_tags": [],
+        "proxy_type": null,
+        "public_tags": [],
+        "reputation": "ok",
+        "watchlist_names": []
+      },
+      "topics": [
+        "0x8d4aad4953d0ca700d468f3753aa14432d1b35b43ec6409f051fb6aa43a89607",
+        "0x00000000000000000000000062557b8696d20878702343a24bd08855999505b6",
+        "0x000000000000000000000000e94b5e2547c48c1409e8e5b63c8c3ae2e596048f",
+        "0x000000000000000000000000776ac55339a61b24a163f31c4be4716ffd45904d"
+      ],
+      "transaction_hash": "0x43a29654974cd7bc3cddad23faaf3d7af8bf7d064788bba9f737d3db83727f22"
+    }
+  ],
+  "next_page_params": {
+    "index": 8,
+    "block_number": 91859238,
+    "items_count": 50
+  }
+}

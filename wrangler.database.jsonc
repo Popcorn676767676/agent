@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "loopi-database",
+  "account_id": "6c4e2529b633191e7377f2324122c3ae",
+  "main": "cloudflare/d1-service.ts",
+  "compatibility_date": "2026-10-18",
+  "workers_dev": false,
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "loopi-execution",
+      "database_id": "605071f6-b007-4887-badc-4e4ba12e78b0",
+      "migrations_dir": "cloudflare/d1-execution",
+    },
+  ],
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
+}

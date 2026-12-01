@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS market_samples(token TEXT NOT NULL, block_number BIGINT NOT NULL, at BIGINT NOT NULL, price NUMERIC(78,0) NOT NULL, volume NUMERIC(78,0) NOT NULL, trades INTEGER NOT NULL, PRIMARY KEY(token,block_number));
+CREATE TABLE IF NOT EXISTS transfers(token TEXT NOT NULL, block_number BIGINT NOT NULL, at BIGINT NOT NULL, tx_hash TEXT NOT NULL, log_index INTEGER NOT NULL, sender TEXT NOT NULL, recipient TEXT NOT NULL, amount NUMERIC(78,0) NOT NULL, PRIMARY KEY(tx_hash,log_index));
+INSERT INTO migrations(id) VALUES ('002') ON CONFLICT DO NOTHING;

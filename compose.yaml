@@ -1,0 +1,54 @@
+services:
+  database:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: loopi
+      POSTGRES_DB: loopi
+      POSTGRES_PASSWORD_FILE: /run/secrets/database_password
+    secrets: [database_password]
+    volumes: [postgres_data:/var/lib/postgresql]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U loopi -d loopi]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  web:
+    build: .
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      # Local integration stack only. Cloudflare production uses verified TLS PostgreSQL.
+      NODE_ENV: development
+      LIVE_TRADING_ENABLED: "false"
+    ports: ["127.0.0.1:3001:3001"]
+    depends_on:
+      database: { condition: service_healthy }
+    restart: unless-stopped
+  indexer:
+    build: .
+    env_file: .env
+    environment:
+      NODE_ENV: development
+      LIVE_TRADING_ENABLED: "false"
+    command: [node, dist-server/indexer-main.mjs]
+    depends_on:
+      database: { condition: service_healthy }
+    restart: unless-stopped
+  worker:
+    build: .
+    env_file: .env
+    environment:
+      NODE_ENV: development
+      LIVE_TRADING_ENABLED: "false"
+    command: [node, dist-server/worker-main.mjs]
+    depends_on:
+      database: { condition: service_healthy }
+    restart: unless-stopped
+# The signer is deliberately absent. Deploy it separately behind loopback/mTLS with
+# an externally mounted operator secret only after the activation checklist.
+secrets:
+  database_password:
+    file: ${DATABASE_PASSWORD_FILE}
+volumes:
+  postgres_data:
