@@ -12,6 +12,7 @@ import {
   type StudioDatabase,
 } from "../cloudflare/studio-api";
 import { DEFAULT_CONFIG } from "../shared/config";
+import elysiumDeployments from "../config/elysium-deployments.json";
 
 const origin = "https://loopi.test";
 let mf: Miniflare, db: StudioDatabase;
@@ -91,6 +92,15 @@ afterAll(async () => {
 });
 afterEach(() => vi.restoreAllMocks());
 describe("Cloudflare D1 wallet authentication and persistence", () => {
+  it("reports verified Elysium contracts without enabling trading", async () => {
+    const unconfigured = await (await call("/platform")).json();
+    expect(unconfigured).toMatchObject({ verifiedDeployments: null, executionEnabled: false });
+    const env = { DB: db, APP_ORIGIN: origin, ELYSIUM_DEPLOYMENT_BUNDLE_ID: elysiumDeployments.bundleId };
+    const platform = await studioApi(new Request(`${origin}/api/platform`), env);
+    const health = await studioApi(new Request(`${origin}/api/health`), env);
+    expect(await platform.json()).toMatchObject({ verifiedDeployments: elysiumDeployments, executionEnabled: false });
+    expect(await health.json()).toMatchObject({ verifiedDeployments: elysiumDeployments, capabilities: { trading: false } });
+  });
   it("authenticates a real message signature with origin/chain binding and a secure cookie", async () => {
     const c = (await (
       await call("/auth/challenge", "POST", {

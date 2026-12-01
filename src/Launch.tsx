@@ -3,6 +3,7 @@ import { ensureElysiumNetwork } from "./wallet-network";
 import { useEffect, useState } from "react";
 import { formatEther } from "viem";
 import { ELYSIUM_LAUNCH_OWNER } from "../shared/verification-policy";
+import type verifiedDeployments from "../config/elysium-deployments.json";
 
 import {
   inspectLaunch,
@@ -17,9 +18,14 @@ import "./launch.css";
 import { PlatformSetup } from "./PlatformSetup";
 
 const deploymentPackage = "/launch/elysium-owner-launch.json";
+const contractLabels: Record<string, string> = {
+  MontraExecution: "Montra executor and quoter",
+  AgentWalletFactory: "Agent wallet factory",
+};
 
 export function Launch() {
   const [bundle, setBundle] = useState<LaunchBundle>();
+  const [deployments, setDeployments] = useState<typeof verifiedDeployments | null>();
   const [states, setStates] = useState<string[]>([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -61,7 +67,9 @@ export function Launch() {
     }
   }
   useEffect(() => {
-    fetch(deploymentPackage, { cache: "no-store" })
+    if (deployments !== null) return;
+    const abort = new AbortController();
+    fetch(deploymentPackage, { cache: "no-store", signal: abort.signal })
       .then(async (r) => {
         if (!r.ok || !r.headers.get("content-type")?.includes("application/json"))
           throw new Error("The Elysium deployment package is pending verification.");
@@ -70,8 +78,11 @@ export function Launch() {
         validateBundle(b);
         setBundle(b);
       })
-      .catch((e) => setError(e.message));
-  }, []);
+      .catch((e) => {
+        if (!abort.signal.aborted) setError(e.message);
+      });
+    return () => abort.abort();
+  }, [deployments]);
   useEffect(() => {
     const changed = () => {
       setPreview(undefined);
@@ -100,7 +111,27 @@ export function Launch() {
         <a href="/">Back to studio ↗</a>
       </header>
       <p className="launch-eyebrow">OWNER SETUP · ELYSIUM 99901</p>
-      <PlatformSetup />
+      <PlatformSetup onDeployments={setDeployments} />
+      {deployments && (
+        <>
+          <h1>Both contracts verified</h1>
+          <p className="launch-intro">
+            Elysium deployments were verified at block {deployments.blockNumber}.
+            No additional deployment signatures are needed.
+          </p>
+          <div className="launch-steps">
+            {deployments.contracts.map(({ name, address }) => (
+              <section className="launch-step" key={name}>
+                <h2>{contractLabels[name] || name}</h2>
+                <a href={`${ELYSIUM_EXPLORER}/address/${address}`} target="_blank" rel="noreferrer">
+                  <code>{address}</code>
+                </a>
+              </section>
+            ))}
+          </div>
+        </>
+      )}
+      {deployments === null && <>
       <h1>
         Two contracts.
         <br />
@@ -283,10 +314,8 @@ export function Launch() {
             <section className="launch-notice">
               <strong>Both deployments verified.</strong>
               <p>
-                Return to this chat so the verified addresses can be connected
-                to the execution service. Agent permissions, funding and
-                activation are separate steps. Do not transfer funds to these
-                two infrastructure contracts.
+                The execution service still needs to be connected. Agent wallet
+                permissions, funding and activation are separate steps.
               </p>
             </section>
           )}
@@ -303,6 +332,7 @@ export function Launch() {
           </footer>
         </>
       )}
+      </>}
     </main>
   );
 }

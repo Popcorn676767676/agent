@@ -1,7 +1,27 @@
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
-import { keccak256, toHex } from "viem";
-import { LAUNCH_OWNER } from "../../shared/verification-policy";
+import { getContractAddress, keccak256, toHex } from "viem";
+import { ELYSIUM_LAUNCH_OWNER } from "../../shared/verification-policy";
+import { ELYSIUM_CHAIN_ID, ELYSIUM_CHAIN_HEX } from "../../shared/network";
+
+test("confirmed Elysium deployments are shown without a wallet", async ({ page }) => {
+  const verifiedDeployments = JSON.parse(await readFile("config/elysium-deployments.json", "utf8"));
+  const packageRequests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().endsWith("/elysium-owner-launch.json")) packageRequests.push(request.url());
+  });
+  await page.route("**/api/platform", (route) => route.fulfill({
+    json: { verifiedDeployments, executionEnabled: false, blocker: "Trading is awaiting execution setup." },
+  }));
+  await page.goto("/launch");
+  await expect(page.getByRole("heading", { name: "Both contracts verified" })).toBeVisible();
+  for (const contract of verifiedDeployments.contracts) {
+    await expect(page.getByRole("link", { name: contract.address })).toBeVisible();
+  }
+  await expect(page.getByRole("button", { name: /connect deployment wallet|sign deployment/i })).toHaveCount(0);
+  await expect(page.getByText("Trading is awaiting execution setup.")).toBeVisible();
+  expect(packageRequests).toEqual([]);
+});
 
 test("platform setup never requests shared gas funding", async ({ page }) => {
   await page.route("**/api/platform", (route) =>
@@ -33,34 +53,48 @@ test("platform setup never requests shared gas funding", async ({ page }) => {
 test("deployment page previews one step, preserves pending state and never auto-signs", async ({
   page,
 }) => {
-  const bundle = JSON.parse(
-    await readFile("public/launch/owner-launch.json", "utf8"),
-  );
   const runtime = "0x6001600055";
-  for (const contract of Object.values(bundle.upstream) as any[])
-    contract.runtimeCodeHash = keccak256(runtime);
-  for (const request of bundle.requests)
-    request.expectedRuntimeCodeHash = keccak256(runtime);
-  delete bundle.bundleId;
-  bundle.bundleId = keccak256(toHex(JSON.stringify(bundle)));
-  await page.route("**/launch/owner-launch.json", (route) =>
+  const payload = {
+    owner: ELYSIUM_LAUNCH_OWNER,
+    chainId: ELYSIUM_CHAIN_ID,
+    readyToSign: true,
+    expiresAt: new Date(Date.now() + 86400000).toISOString(),
+    notice: "Test only",
+    maximumGasCostWei: "1000000",
+    upstream: {},
+    requests: ["MontraExecution", "AgentWalletFactory"].map((name, nonce) => ({
+      name,
+      predictedAddress: getContractAddress({ from: ELYSIUM_LAUNCH_OWNER, nonce: BigInt(nonce) }),
+      calldataHash: keccak256("0x6000"),
+      expectedRuntimeCodeHash: keccak256(runtime),
+      transaction: {
+        from: ELYSIUM_LAUNCH_OWNER,
+        chainId: ELYSIUM_CHAIN_HEX,
+        nonce: toHex(nonce),
+        data: "0x6000",
+        value: "0x0",
+        gas: "0x100",
+        gasPrice: "0x2",
+      },
+    })),
+  };
+  const bundle = { ...payload, bundleId: keccak256(toHex(JSON.stringify(payload))) };
+  await page.route("**/api/platform", (route) => route.fulfill({
+    json: { verifiedDeployments: null, executionEnabled: false },
+  }));
+  await page.route("**/launch/elysium-owner-launch.json", (route) =>
     route.fulfill({ json: bundle }),
   );
   await page.addInitScript(
     ({ bundle, runtime }) => {
       (window as any).submitted = 0;
       (window as any).ethereum = {
-        request: async ({ method, params }: any) => {
+        request: async ({ method }: any) => {
           if (method === "eth_accounts" || method === "eth_requestAccounts")
             return [bundle.owner];
-          if (method === "eth_chainId") return "0x1237";
+          if (method === "eth_chainId") return bundle.requests[0].transaction.chainId;
           if (method === "eth_blockNumber") return "0x100";
-          if (method === "eth_getCode")
-            return Object.values(bundle.upstream).some(
-              (x: any) => x.address === params[0],
-            )
-              ? runtime
-              : "0x";
+          if (method === "eth_getCode") return "0x";
           if (method === "eth_getTransactionCount")
             return bundle.requests[0].transaction.nonce;
           if (method === "eth_call") return runtime;
@@ -79,7 +113,7 @@ test("deployment page previews one step, preserves pending state and never auto-
   );
   await page.goto("/launch");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Three contracts",
+    "Two contracts",
   );
   await page.getByRole("button", { name: "Connect deployment wallet" }).click();
   await page.getByRole("checkbox").check();

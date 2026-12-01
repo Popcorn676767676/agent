@@ -18,6 +18,7 @@ export default {
       APP_ORIGIN?: string;
       ADMIN_PASSWORD?: string;
       STUDIO_CUTOVER?: string;
+      ELYSIUM_DEPLOYMENT_BUNDLE_ID?: string;
     },
   ): Promise<Response> {
     const cutover = studioCutover(request, env.STUDIO_CUTOVER);
@@ -26,7 +27,7 @@ export default {
     if (path !== "/api" && !path.startsWith("/api/"))
       return env.ASSETS.fetch(request);
     if (env.DB && env.APP_ORIGIN)
-      return studioApi(request, { DB: env.DB, APP_ORIGIN: env.APP_ORIGIN, ADMIN_PASSWORD: env.ADMIN_PASSWORD });
+      return studioApi(request, { ...env, DB: env.DB, APP_ORIGIN: env.APP_ORIGIN });
     const headers = {
       "Cache-Control": "no-store",
       "X-Content-Type-Options": "nosniff",

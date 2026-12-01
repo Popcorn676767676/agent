@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
-export function PlatformSetup() {
+import type verifiedDeployments from "../config/elysium-deployments.json";
+import { ELYSIUM_CHAIN_ID } from "../shared/network";
+
+export function PlatformSetup({ onDeployments }: {
+  onDeployments: (deployments: typeof verifiedDeployments | null) => void;
+}) {
   const [message, setMessage] = useState("Checking service…");
   const [busy, setBusy] = useState(false);
   const previous = localStorage.getItem(
@@ -12,6 +17,8 @@ export function PlatformSetup() {
       const result = await response.json();
       if (!response.ok)
         throw new Error(result.error || "Platform status unavailable");
+      const deployments = result.verifiedDeployments;
+      onDeployments(deployments?.chainId === ELYSIUM_CHAIN_ID ? deployments : null);
       setMessage(
         result.blocker || (result.gasPayment === "agent-deposit" &&
           result.sharedReserveRequired === false
@@ -19,6 +26,7 @@ export function PlatformSetup() {
           : "The service is still using the previous gas configuration. Do not top up a shared reserve; complete the self-funded service update first."),
       );
     } catch {
+      onDeployments(null);
       setMessage(
         "Service status could not be verified. No wallet transaction was requested.",
       );

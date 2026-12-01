@@ -8,6 +8,7 @@
   "preview_urls": false,
   "vars": {
     "APP_ORIGIN": "https://runloom-elysium.afterfill-elysium.workers.dev",
+    "ELYSIUM_DEPLOYMENT_BUNDLE_ID": "0xf902759e962b2d5da51d2b85625e1c980ac7e690925af61b31bec8692eba16e2",
   },
   "d1_databases": [
     {

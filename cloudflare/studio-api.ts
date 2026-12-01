@@ -14,6 +14,7 @@ import { adminRevision, equalRevision } from "../shared/admin-auth";
 import { agentInput } from "../shared/config";
 import { canonical } from "../shared/canonical";
 import { ELYSIUM_LAUNCH_OWNER } from "../shared/verification-policy";
+import elysiumDeployments from "../config/elysium-deployments.json";
 
 // Structural types keep this adapter testable against the real local D1 runtime.
 export interface Statement {
@@ -30,14 +31,9 @@ export interface StudioEnv {
   DB: StudioDatabase;
   APP_ORIGIN: string;
   ADMIN_PASSWORD?: string;
+  ELYSIUM_DEPLOYMENT_BUNDLE_ID?: string;
 }
 const cookieName = "__Host-runloom_session";
-const signingBlockers = [
-  "Wallet sign-in and cloud configuration storage are connected; live trading is not enabled.",
-  "The restricted agent-wallet contracts are not deployed and independently reviewed.",
-  "A verified execution RPC, indexer, trading worker and isolated signer are not connected.",
-  "Public-testnet lifecycle verification and owner-approved funding/permissions are still required.",
-];
 const hex = (bytes: Uint8Array) =>
   Array.from(bytes, (n) => n.toString(16).padStart(2, "0")).join("");
 const random = () => hex(crypto.getRandomValues(new Uint8Array(32)));
@@ -153,12 +149,25 @@ export async function studioApi(
         backend: "connected",
       });
     }
+    const verifiedDeployments = env.ELYSIUM_DEPLOYMENT_BUNDLE_ID === elysiumDeployments.bundleId
+      ? elysiumDeployments
+      : null;
+    const signingBlockers = [
+      verifiedDeployments
+        ? "Independent contract review is pending."
+        : "Deployment verification and independent contract review are pending.",
+      "The execution RPC, indexer, trading worker and isolated signer are not connected to this deployment.",
+      "Public-testnet lifecycle verification and owner-approved agent permissions and funding are still required.",
+    ];
     if (method === "GET" && path === "/api/platform")
       return response({
         owner: ELYSIUM_LAUNCH_OWNER,
         chainId: ELYSIUM_CHAIN_ID,
+        verifiedDeployments,
         executionEnabled: false,
-        blocker: signingBlockers[1],
+        blocker: verifiedDeployments
+          ? "Both contracts are verified on Elysium. Trading is awaiting execution setup."
+          : signingBlockers[0],
       });
     if (method === "GET" && path === "/api/health") {
       await env.DB.prepare("SELECT 1").first();
@@ -166,6 +175,7 @@ export async function studioApi(
         status: "blocked",
         deployment: "cloud-studio",
         capabilities: { walletLogin: true, cloudSaving: true, trading: false },
+        verifiedDeployments,
         blockers: signingBlockers,
         services: [],
         scope: "Montra on Elysium · HYPE",
@@ -420,7 +430,7 @@ export async function studioApi(
           .strict()
           .parse(await readBody(request));
         if (action === "activate")
-          throw new ApiError(409, signingBlockers.slice(1).join(" "));
+          throw new ApiError(409, signingBlockers.join(" "));
         const status =
           action === "pause"
             ? "paused"
@@ -440,7 +450,7 @@ export async function studioApi(
         });
       }
       if (method === "POST" && ["preview", "attach-wallet"].includes(match[2]))
-        throw new ApiError(409, signingBlockers.slice(1).join(" "));
+        throw new ApiError(409, signingBlockers.join(" "));
     }
     if (method === "GET" && path === "/api/metrics")
       return response({
