@@ -102,9 +102,9 @@ export class ExecutionLoop extends DurableObject<Env> {
         indexRpc,
         12n,
         logRangeLimit(this.env.PONS_LOG_BLOCK_RANGE || "1000"),
-        150n,
+        120n,
         liveMarketStore(db),
-        24,
+        8,
       );
       if (progress && !progress.caughtUp) return 250;
     } else if (lane === "worker") {

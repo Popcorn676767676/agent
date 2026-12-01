@@ -91,7 +91,9 @@ export async function indexLiveOnce(
   // Read through the current safe head when it fits in the bounded window.
   // Capping a near-head lag of 201..400 blocks at 200 leaves an avoidable
   // backlog before the time spent fetching and committing this batch.
-  const window = lag > batchBlocks ? (lag < 1000n ? lag : 1000n) : batchBlocks;
+  const window = headerLimit === undefined && lag > batchBlocks
+    ? (lag < 1000n ? lag : 1000n)
+    : batchBlocks;
   return indexOnce(
     live,
     client,
