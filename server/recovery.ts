@@ -20,7 +20,7 @@ export function classifyPending(
       ? "expired"
       : "pending";
 }
-export async function recoverUncertain(db: DB, adapter: PonsAdapter) {
+export async function recoverUncertain(db: DB, adapter: PonsAdapter, requestSigner = fetch) {
   if (process.env.LIVE_TRADING_ENABLED !== "true") return;
   const m = await loadManifest();
   if (!m) return;
@@ -36,7 +36,7 @@ export async function recoverUncertain(db: DB, adapter: PonsAdapter) {
         (process.env.SIGNER_AUTH_TOKEN?.length || 0) < 32
       )
         throw new Error("Restricted recovery signer is not configured");
-      const response = await fetch(
+      const response = await requestSigner(
         `${process.env.SIGNER_URL}/v1/requests/${encodeURIComponent(t.idempotency_key)}`,
         {
           headers: { Authorization: `Bearer ${process.env.SIGNER_AUTH_TOKEN}` },

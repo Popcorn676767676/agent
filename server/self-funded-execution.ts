@@ -151,6 +151,7 @@ export async function submitAgentOperation(
   metadata: any,
   lease: string,
   prepared?: AgentOperation,
+  requestSigner = fetch,
 ) {
   const operation = prepared || (await prepareAgentOperation(agent, call.data));
   if (
@@ -194,7 +195,7 @@ export async function submitAgentOperation(
     throw new Error("Unsafe signer transport");
   let response;
   try {
-    response = await fetch(`${process.env.SIGNER_URL}/v1/sign-user-operation`, {
+    response = await requestSigner(`${process.env.SIGNER_URL}/v1/sign-user-operation`, {
       method: "POST",
       headers: {
         "content-type": "application/json",

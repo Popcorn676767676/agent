@@ -331,6 +331,13 @@ try {
     );
   assert.equal(await client.getBalance({ address: agent }), 0n);
   assert.equal(await deposit(), 0n);
+  if (process.env.RUNLOOM_PROVE_AGENT_CYCLE === "true") {
+    const { proveForkAgentCycle } = await import("./prove-fork-agent-cycle");
+    await proveForkAgentCycle({
+      provider: connection.provider, client, chain, owner, operator, token,
+      executor: address, walletFactory: deployedFactory.contractAddress, factory, lens, router, hook,
+    });
+  }
   const upstream = Object.fromEntries(
     await Promise.all(
       Object.entries({ lens, router, hook }).map(async ([name, address]) => {

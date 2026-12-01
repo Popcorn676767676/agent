@@ -1,11 +1,13 @@
 import { heartbeat, type DB } from "./db";
 import { safeSignerUrl } from "./launch-checks";
+import { CHAIN_ID } from "./pons";
 
 // Provisioning test only: refuse live signers, prove auth and disabled signing.
 export async function signerPreflight(
   db: DB,
   env: NodeJS.ProcessEnv = process.env,
   request = fetch,
+  chainId: number = CHAIN_ID,
 ) {
   try {
     if (
@@ -27,7 +29,7 @@ export async function signerPreflight(
     if (!health.ok) throw new Error();
     const value = (await health.json()) as any;
     if (
-      value.chainId !== 4663 ||
+      value.chainId !== chainId ||
       value.operator !== null ||
       value.signingEnabled !== false
     )

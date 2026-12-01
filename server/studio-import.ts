@@ -108,6 +108,7 @@ export async function importStudio(db: DB, input: unknown, apply = false) {
     await db.transaction(async (tx) => {
       if (db.kind === "postgres")
         await tx.query("SELECT pg_advisory_xact_lock(4663,20261019)");
+      const pending: typeof agents = [];
       for (const row of agents) {
         const target = (
           await tx.query("SELECT * FROM agents WHERE id=$1 FOR UPDATE", [
@@ -164,6 +165,9 @@ export async function importStudio(db: DB, input: unknown, apply = false) {
           existing++;
           continue;
         }
+        pending.push(row);
+      }
+      for (const row of pending) {
         await tx.query(
           "INSERT INTO agents(id,owner,profile,config,version,status,wallet,created_at,updated_at,last_data_at,error) VALUES($1,$2,$3,$4,$5,$6,NULL,$7,$8,NULL,$9)",
           [

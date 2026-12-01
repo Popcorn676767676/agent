@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { rateLimited, retryAfterMs } from "./history-rpc";
 type Request = { method: string; params?: any };
 type Send = (args: Request) => Promise<any>;
@@ -98,6 +99,11 @@ export function createReadBudget(
     };
 }
 const budgets = new Map<string, ReturnType<typeof createReadBudget>>();
+const workerBudgets = new AsyncLocalStorage<typeof budgets>();
+
+export function withRpcReadBudget<T>(run: () => Promise<T>) {
+  return workerBudgets.run(new Map(), run);
+}
 export function rpcReadSpacing() {
   const raw = process.env.PONS_RPC_MIN_SPACING_MS || "125";
   const value = Number(raw);
@@ -119,10 +125,11 @@ export function sharedReadBudget(
 ): Send {
   const spacing = rpcReadSpacing();
   const key = JSON.stringify([endpoint, spacing]);
-  let budget = budgets.get(key);
+  const scope = workerBudgets.getStore() ?? budgets;
+  let budget = scope.get(key);
   if (!budget) {
     budget = createReadBudget(undefined, undefined, spacing);
-    budgets.set(key, budget);
+    scope.set(key, budget);
   }
   return budget(send, priority);
 }

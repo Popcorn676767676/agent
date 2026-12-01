@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { adminRevision, equalRevision } from "../shared/admin-auth";
 import { token, hash } from "./auth";
 import type { DB } from "./db";
-import type { FastifyInstance } from "fastify";
+import type { ApiRouter } from "./api-router";
 import { z } from "zod";
 
 async function password() {
@@ -11,7 +11,7 @@ async function password() {
   if (!file) return "";
   try { return (await readFile(file, "utf8")).trim(); } catch { return ""; }
 }
-export function registerAdmin(app: FastifyInstance, db: DB, origin: string) {
+export function registerAdmin(app: ApiRouter, db: DB, origin: string) {
   const cookie = { path: "/api/admin", httpOnly: true, sameSite: "strict" as const, secure: origin.startsWith("https:"), maxAge: 8 * 60 * 60 };
   app.addHook("preHandler", async (req, reply) => {
     if (!req.url.startsWith("/api/admin/")) return;

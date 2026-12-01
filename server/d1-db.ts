@@ -93,11 +93,11 @@ export function d1Sql(sql: string, params: any[] = []): D1Statement {
 }
 
 export type D1Transport = (request: D1Request) => Promise<D1Reply>;
-export function remoteD1Transport(env: NodeJS.ProcessEnv): D1Transport {
+export function remoteD1Transport(env: NodeJS.ProcessEnv, requestDatabase = fetch): D1Transport {
   if (!validD1Connection(env))
     throw new Error("Private D1 service connection is incomplete");
   return async (request) => {
-    const response = await fetch(D1_ORIGIN + "/query", {
+    const response = await requestDatabase(D1_ORIGIN + "/query", {
       method: "POST",
       redirect: "error",
       signal: AbortSignal.timeout(30000),

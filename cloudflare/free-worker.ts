@@ -19,6 +19,7 @@ export default {
       ADMIN_PASSWORD?: string;
       STUDIO_CUTOVER?: string;
       ELYSIUM_DEPLOYMENT_BUNDLE_ID?: string;
+      EXECUTION_API?: { fetch(request: Request): Promise<Response> };
     },
   ): Promise<Response> {
     const cutover = studioCutover(request, env.STUDIO_CUTOVER);
@@ -26,6 +27,7 @@ export default {
     const path = new URL(request.url).pathname;
     if (path !== "/api" && !path.startsWith("/api/"))
       return env.ASSETS.fetch(request);
+    if (env.EXECUTION_API) return env.EXECUTION_API.fetch(request);
     if (env.DB && env.APP_ORIGIN)
       return studioApi(request, { ...env, DB: env.DB, APP_ORIGIN: env.APP_ORIGIN });
     const headers = {

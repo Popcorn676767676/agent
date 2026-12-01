@@ -3,6 +3,7 @@ import pg from "pg";
 import { readFile, mkdir, open, unlink } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { readFileSync } from "node:fs";
+import { URL } from "node:url";
 import { openD1, remoteD1Transport } from "./d1-db";
 import type { IndexCheckpointGuard } from "../shared/d1-protocol";
 export interface DB {

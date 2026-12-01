@@ -50,7 +50,7 @@ import {
   type Position,
 } from "../shared/strategy";
 import type { Agent } from "../shared/config";
-import { configHash } from "./api";
+import { configHash } from "./config-hash";
 import { recoverUncertain } from "./recovery";
 import { autoWalletMode } from "./auto-wallet";
 import { discoveryCandidates } from "./discovery";
@@ -368,7 +368,7 @@ export async function reconcile(db: DB, adapter: PonsAdapter) {
     );
   }
 }
-export async function workerOnce(db: DB) {
+export async function workerOnce(db: DB, requestSigner = fetch) {
   if (!process.env.PONS_RPC_URL) {
     await heartbeat(db, "worker", false, "Execution RPC is not configured");
     return;
@@ -376,7 +376,7 @@ export async function workerOnce(db: DB) {
   const adapter = new PonsAdapter(rpcClient());
   await recoverAgentOperations(db);
   await reconcile(db, adapter);
-  await recoverUncertain(db, adapter);
+  await recoverUncertain(db, adapter, requestSigner);
   const r = await readiness(db, { checkWorker: false });
   if (!r.ready) {
     await heartbeat(db, "worker", false, r.blockers.join("; "));
@@ -745,6 +745,7 @@ export async function workerOnce(db: DB) {
           },
           lease,
           operation,
+          requestSigner,
         );
         await recordDecision(
           db,

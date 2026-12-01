@@ -1,4 +1,4 @@
-import { sharedReadBudget } from "./rpc-budget";
+import { createReadBudget, sharedReadBudget } from "./rpc-budget";
 import {
   mainnetDirectApprovalSchema,
   type MainnetDirectApproval,
@@ -425,21 +425,18 @@ export class PonsAdapter {
     return { ...fill, refund };
   }
 }
-export function rpcClient() {
-  if (!process.env.PONS_RPC_URL)
+export function rpcClient(url = process.env.PONS_RPC_URL, budget?: ReturnType<typeof createReadBudget>) {
+  if (!url)
     throw new Error("PONS_RPC_URL is not configured");
   return createPublicClient({
     transport: (options) => {
-      const base = http(process.env.PONS_RPC_URL!, {
+      const base = http(url, {
         timeout: 15000,
         retryCount: 0,
       })(options);
       return {
         ...base,
-        request: sharedReadBudget(
-          process.env.PONS_RPC_URL!,
-          base.request,
-        ) as typeof base.request,
+        request: (budget ? budget(base.request) : sharedReadBudget(url, base.request)) as typeof base.request,
       };
     },
   });
