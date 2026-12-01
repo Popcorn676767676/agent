@@ -48,6 +48,7 @@ export async function indexLiveOnce(
   batchBlocks = 1000n,
   store: DB = liveMarketStore(db),
   headerLimit?: number,
+  filterLimit?: number,
 ) {
   const live = store;
   const chainId = await client.getChainId();
@@ -102,6 +103,7 @@ export async function indexLiveOnce(
     maxLogBlocks,
     window,
     headerLimit,
+    filterLimit,
   );
 }
 

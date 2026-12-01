@@ -4,7 +4,8 @@ import { liveRelease, environmentRevision } from "../shared/live-release";
 import { operatorAccount } from "../server/operator-key";
 import { signerContainerEnvironment } from "../cloudflare/private-signer";
 import { containerEnvironment } from "../cloudflare/settings";
-import { LAUNCH_OWNER } from "../shared/verification-policy";
+import { ELYSIUM_LAUNCH_OWNER, LAUNCH_OWNER, lifecycleVerified } from "../shared/verification-policy";
+import { ELYSIUM_CHAIN_ID } from "../shared/network";
 
 // Disposable, unfunded fixture only. Never uploaded or used on a public chain.
 const key = `0x${"31".repeat(32)}` as const;
@@ -72,6 +73,23 @@ it("records the owner-approved direct-mainnet path without claiming testnet succ
         VERIFIED_MANIFEST_JSON: JSON.stringify({ ...direct, ...patch }),
       }),
     ).toThrow();
+});
+
+it("binds the approved Elysium mainnet path to the Elysium owner and fork evidence", () => {
+  const evidence = {
+    chainId: ELYSIUM_CHAIN_ID,
+    testnetTestsPassed: false,
+    forkTestsPassed: true,
+    mainnetDirectApproval: {
+      owner: ELYSIUM_LAUNCH_OWNER,
+      reference: "docs/elysium-mainnet.md#owner-decision",
+      publicTestnetOmitted: true,
+    } as const,
+  };
+  expect(lifecycleVerified(evidence)).toBe(true);
+  expect(lifecycleVerified({ ...evidence, chainId: 4663 })).toBe(false);
+  expect(lifecycleVerified({ ...evidence, forkTestsPassed: false })).toBe(false);
+  expect(lifecycleVerified({ ...evidence, mainnetDirectApproval: undefined })).toBe(false);
 });
 
 it("defaults to standby and rejects incomplete live deployment evidence", () => {

@@ -27,7 +27,8 @@ export default {
     const path = new URL(request.url).pathname;
     if (path !== "/api" && !path.startsWith("/api/"))
       return env.ASSETS.fetch(request);
-    if (env.EXECUTION_API) return env.EXECUTION_API.fetch(request);
+    const studioOnly = path === "/api/early-access" || path.startsWith("/api/admin/");
+    if (env.EXECUTION_API && !studioOnly) return env.EXECUTION_API.fetch(request);
     if (env.DB && env.APP_ORIGIN)
       return studioApi(request, { ...env, DB: env.DB, APP_ORIGIN: env.APP_ORIGIN });
     const headers = {

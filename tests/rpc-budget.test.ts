@@ -1,5 +1,32 @@
 import { it, expect, vi } from "vitest";
-import { createReadBudget, rpcReadSpacing } from "../server/rpc-budget";
+import { createLogPacedReadBudget, createReadBudget, rpcReadSpacing } from "../server/rpc-budget";
+import { rateLimited } from "../server/history-rpc";
+
+it("throttles log reads independently from regular reads", async () => {
+  vi.useFakeTimers();
+  vi.stubEnv("PONS_RPC_MIN_SPACING_MS", "200");
+  try {
+    const started = Date.now();
+    const arrivals: { method: string; ms: number }[] = [];
+    const request = createLogPacedReadBudget(1100)(async ({ method }) => {
+      arrivals.push({ method, ms: Date.now() - started });
+    });
+    const work = Promise.all([
+      request({ method: "eth_getLogs", params: [1] }),
+      request({ method: "eth_getLogs", params: [2] }),
+      request({ method: "eth_blockNumber" }),
+    ]);
+    await vi.runAllTimersAsync();
+    await work;
+    const logs = arrivals.filter(({ method }) => method === "eth_getLogs");
+    expect(logs[1].ms - logs[0].ms).toBeGreaterThanOrEqual(1100);
+    expect(arrivals.some(({ method, ms }) => method === "eth_blockNumber" && ms < logs[1].ms)).toBe(true);
+    expect(rateLimited({ code: -32602, details: '"rate_limited"' })).toBe(true);
+  } finally {
+    vi.unstubAllEnvs();
+    vi.useRealTimers();
+  }
+});
 it("validates the configurable public RPC admission interval", () => {
   try {
     vi.stubEnv("PONS_RPC_MIN_SPACING_MS", "250");

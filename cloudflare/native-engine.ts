@@ -8,7 +8,8 @@ import {
   collectorAdapter,
 } from "../server/market-collector";
 import { rpcClient } from "../server/pons";
-import { withRpcReadBudget } from "../server/rpc-budget";
+import { montraIndexRpc } from "../server/history-rpc";
+import { createLogPacedReadBudget, withRpcReadBudget } from "../server/rpc-budget";
 import { logRangeLimit } from "../server/rpc-logs";
 import { serviceFailure } from "../server/service-diagnostics";
 import {
@@ -34,6 +35,7 @@ interface Env {
   SIGNER_SERVICE: Fetcher;
   D1_AUTH_TOKEN?: string;
   PONS_RPC_URL?: string;
+  PONS_INDEX_RPC_URL?: string;
   PONS_LOG_BLOCK_RANGE?: string;
   EXECUTION_MODE?: string;
   LIVE_TRADING_ENABLED?: string;
@@ -93,20 +95,29 @@ export class ExecutionLoop extends DurableObject<Env> {
     if (LIVE_TRADING_ENABLED === "true" && !live)
       throw new Error("Verified Elysium live configuration is required");
     if (lane === "indexer") {
-      if (!PONS_RPC_URL) throw new Error("Elysium RPC is unavailable");
-      const indexRpc = rpcClient(PONS_RPC_URL);
+      const indexUrl = this.env.PONS_INDEX_RPC_URL || PONS_RPC_URL;
+      if (!indexUrl) throw new Error("Elysium RPC is unavailable");
+      const host = new URL(indexUrl).hostname;
+      const montraRpc = host === "rpc.montramarkets.xyz";
+      // Triport admits a single log read per second on its trial plan.
+      const logSpacing = host === "triport.io" ? 1100 : montraRpc ? 650 : 0;
+      const budget = logSpacing ? createLogPacedReadBudget(logSpacing) : undefined;
+      const indexRpc = montraRpc && budget
+        ? montraIndexRpc(indexUrl, budget)
+        : rpcClient(indexUrl, budget);
       if ((await indexRpc.getChainId()) !== ELYSIUM_CHAIN_ID)
         throw new Error("Elysium RPC is on the wrong chain");
       const progress = await indexLiveOnce(
         db,
         indexRpc,
         12n,
-        logRangeLimit(this.env.PONS_LOG_BLOCK_RANGE || "1000"),
-        120n,
+        logRangeLimit(this.env.PONS_LOG_BLOCK_RANGE || (montraRpc ? "480" : "1000")),
+        montraRpc ? 480n : 120n,
         liveMarketStore(db),
-        8,
+        montraRpc ? 60 : 8,
+        montraRpc ? 90 : undefined,
       );
-      if (progress && !progress.caughtUp) return 250;
+      if (progress && !progress.caughtUp) return Math.max(250, logSpacing);
     } else if (lane === "worker") {
       const signer = serviceFetch(this.env.SIGNER_SERVICE);
       if (live) {

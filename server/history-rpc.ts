@@ -120,7 +120,7 @@ export function rateLimited(error: unknown): boolean {
     if (
       current.status === 429 ||
       current.code === 429 ||
-      /too many requests|rate limit/i.test(
+      /too many requests|rate[ _-]limit/i.test(
         String(
           current.details || current.shortMessage || current.message || "",
         ),
@@ -304,4 +304,43 @@ export function liveHistoryReads(
       return single(args);
     });
   };
+}
+
+// The Montra endpoint accepts batched headers. Coalesce the indexer's pinned
+// header reads so a dense range stays within the Worker's subrequest budget.
+export function montraIndexRpc(url: string, budget: ReturnType<typeof createReadBudget>) {
+  return createPublicClient({
+    transport: (options) => {
+      const settings = { timeout: 15000, retryCount: 0 };
+      const single = http(url, settings)(options);
+      let nextHeaderBatch = 0;
+      const headers = http(url, {
+        ...settings,
+        batch: { batchSize: 10, wait: 10 },
+        fetchFn: async (request, init) => {
+          const now = Date.now();
+          const slot = Math.max(now, nextHeaderBatch);
+          nextHeaderBatch = slot + 850;
+          if (slot > now) await new Promise((resolve) => setTimeout(resolve, slot - now));
+          return fetch(request, init);
+        },
+      })(options);
+      const read = liveHistoryReads(headers.request, budget(single.request));
+      return {
+        ...single,
+        request: identifiedRead(async (args) => {
+          try {
+            return await read(args);
+          } catch (error) {
+            if (!rateLimited(error)) throw error;
+            const cooldown = Math.max(1500, retryAfterMs(error));
+            // Longer throttles return control to the Durable Object alarm.
+            if (cooldown > 12000) throw error;
+            await new Promise((resolve) => setTimeout(resolve, cooldown));
+            return read(args);
+          }
+        }, "history") as typeof single.request,
+      };
+    },
+  });
 }

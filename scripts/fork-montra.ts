@@ -361,8 +361,12 @@ try {
           AgentWalletFactory: keccak256(
             `0x${factoryArtifact.evm.bytecode.object}`,
           ),
+          SelfFundedAgentWallet: keccak256(
+            `0x${agentArtifact.evm.bytecode.object}`,
+          ),
         },
         upstream,
+        agentCyclePassed: process.env.RUNLOOM_PROVE_AGENT_CYCLE === "true",
         externalTransactionsSubmitted: false,
       },
       null,

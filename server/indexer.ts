@@ -138,6 +138,7 @@ export async function indexOnce(
   maxLogBlocks = 100n,
   batchBlocks = 100n,
   headerLimit?: number,
+  filterLimit = 1000,
 ) {
   if (
     maxLogBlocks < 1n ||
@@ -148,6 +149,8 @@ export async function indexOnce(
     throw new Error("Invalid RPC log block limit");
   if (headerLimit !== undefined && (!Number.isInteger(headerLimit) || headerLimit < 2))
     throw new Error("Invalid block header limit");
+  if (!Number.isInteger(filterLimit) || filterLimit < 3 || filterLimit > 1000)
+    throw new Error("Invalid RPC log filter limit");
   const chain = await client.getChainId();
   if (chain !== 4663 && chain !== ELYSIUM_CHAIN_ID)
     throw new Error("Indexer RPC is on the wrong chain");
@@ -267,26 +270,27 @@ export async function indexOnce(
   // confirmed events sooner. Result-size limits still split block ranges.
   // Public RPC counts the PoolManager address and Swap topic together with
   // pool selectors. Leave two slots within its 1000-selector request cap.
-  for (let i = 0; i < poolIds.length; i += 998)
+  const poolFilterLimit = filterLimit - 2;
+  for (let i = 0; i < poolIds.length; i += poolFilterLimit)
     groups.push(() =>
       logsInRanges(
         client,
         {
           address: montra ? MONTRA_POOL_MANAGER : POOL_MANAGER,
           event: swapEvent,
-          args: { id: poolIds.slice(i, i + 998) },
+          args: { id: poolIds.slice(i, i + poolFilterLimit) },
           fromBlock: from,
           toBlock: to,
         },
         maxLogBlocks,
       ),
     );
-  for (let i = 0; i < addresses.length; i += 1000)
+  for (let i = 0; i < addresses.length; i += filterLimit)
     groups.push(() =>
       logsInRanges(
         client,
         {
-          address: addresses.slice(i, i + 1000),
+          address: addresses.slice(i, i + filterLimit),
           fromBlock: from,
           toBlock: to,
         },
@@ -353,6 +357,7 @@ export async function indexOnce(
       maxLogBlocks,
       batchBlocks / 2n,
       headerLimit,
+      filterLimit,
     );
   for (let n = 0; n < required.length; n += 10) {
     const numbers = required.slice(n, n + 10);

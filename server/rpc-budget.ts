@@ -24,13 +24,15 @@ export function createReadBudget(
   pause = (ms: number) => new Promise<void>((r) => setTimeout(r, ms)),
   now = Date.now,
   minimumSpacing = 125,
+  minimumLogSpacing = 0,
 ) {
   let next = 0,
+    nextLog = 0,
     cooldown = 0,
     spacing = minimumSpacing,
     successes = 0;
   const pending = new Map<string, Promise<any>>();
-  const slots: { priority: number; resolve: () => void }[] = [];
+  const slots: { priority: number; log: boolean; resolve: () => void }[] = [];
   let draining = false,
     urgentRun = 0;
   async function drain() {
@@ -40,17 +42,22 @@ export function createReadBudget(
       while (slots.length) {
         while (Math.max(next, cooldown) > now())
           await pause(Math.max(next, cooldown) - now());
-        slots.sort((a, b) => b.priority - a.priority);
+        const readyAt = now();
+        const eligible = slots.filter((slot) => !slot.log || readyAt >= nextLog);
+        if (!eligible.length) {
+          await pause(Math.min(spacing, nextLog - readyAt));
+          continue;
+        }
+        eligible.sort((a, b) => b.priority - a.priority);
         // Reserve timely index progress, while allowing collectors to advance.
-        const index =
+        const slot =
           urgentRun >= 8
-            ? slots.findIndex(
-                (slot) => slot.priority === slots.at(-1)!.priority,
-              )
-            : 0;
-        const slot = slots.splice(index, 1)[0];
+            ? eligible.find((item) => item.priority === eligible.at(-1)!.priority)!
+            : eligible[0];
+        slots.splice(slots.indexOf(slot), 1);
         urgentRun = slot.priority > 0 ? urgentRun + 1 : 0;
-        next = now() + spacing;
+        next = readyAt + spacing;
+        if (slot.log) nextLog = readyAt + minimumLogSpacing;
         slot.resolve();
         await Promise.resolve();
       }
@@ -67,7 +74,7 @@ export function createReadBudget(
       const result = (async () => {
         for (let attempt = 0; ; attempt++) {
           await new Promise<void>((resolve) => {
-            slots.push({ priority, resolve });
+            slots.push({ priority, log: args.method === "eth_getLogs", resolve });
             void drain();
           });
           try {
@@ -117,6 +124,10 @@ export function rpcReadSpacing() {
       "PONS_RPC_MIN_SPACING_MS must be an integer from 50 to 5000",
     );
   return value;
+}
+
+export function createLogPacedReadBudget(logSpacing: number): ReturnType<typeof createReadBudget> {
+  return createReadBudget(undefined, undefined, rpcReadSpacing(), logSpacing);
 }
 export function sharedReadBudget(
   endpoint: string,

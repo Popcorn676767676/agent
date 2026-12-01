@@ -17,7 +17,9 @@ export async function readiness(
     blockers.push("Real-fund signing is disabled by default");
   if (!process.env.PONS_RPC_URL)
     walletBlockers.push("Execution RPC is not configured");
-  if (!process.env.PONS_START_BLOCK)
+  // The Elysium live index uses its own persisted and verified coverage anchor.
+  const rollingElysium = manifest?.chainId === ELYSIUM_CHAIN_ID && currentWindowMode();
+  if (!rollingElysium && !process.env.PONS_START_BLOCK)
     blockers.push("Verified market deployment start block is not configured");
   if (
     process.env.LIVE_TRADING_ENABLED === "true" &&

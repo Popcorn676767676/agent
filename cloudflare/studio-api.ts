@@ -157,7 +157,7 @@ export async function studioApi(
         ? "Independent contract review is pending."
         : "Deployment verification and independent contract review are pending.",
       "The execution RPC, indexer, trading worker and isolated signer are not connected to this deployment.",
-      "Public-testnet lifecycle verification and owner-approved agent permissions and funding are still required.",
+      "Mainnet trading requires an active transaction service and owner-approved permissions and funding for each agent.",
     ];
     if (method === "GET" && path === "/api/platform")
       return response({
