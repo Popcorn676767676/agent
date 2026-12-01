@@ -2,7 +2,7 @@ import { ELYSIUM_CHAIN_ID, ELYSIUM_EXPLORER } from "../shared/network";
 import { ensureElysiumNetwork } from "./wallet-network";
 import { useEffect, useState } from "react";
 import { formatEther } from "viem";
-import { LAUNCH_OWNER } from "../shared/verification-policy";
+import { ELYSIUM_LAUNCH_OWNER } from "../shared/verification-policy";
 
 import {
   inspectLaunch,
@@ -14,6 +14,8 @@ import {
 } from "./launch-controller";
 import "./launch.css";
 import { PlatformSetup } from "./PlatformSetup";
+
+const deploymentPackage = "/launch/elysium-owner-launch.json";
 
 export function Launch() {
   const [bundle, setBundle] = useState<LaunchBundle>();
@@ -58,9 +60,10 @@ export function Launch() {
     }
   }
   useEffect(() => {
-    fetch("/launch/owner-launch.json", { cache: "no-store" })
+    fetch(deploymentPackage, { cache: "no-store" })
       .then(async (r) => {
-        if (!r.ok) throw new Error("Deployment package is not published yet.");
+        if (!r.ok || !r.headers.get("content-type")?.includes("application/json"))
+          throw new Error("The Elysium deployment package is pending verification.");
         const b = await r.json();
         if (b.chainId !== ELYSIUM_CHAIN_ID) throw new Error("The Elysium deployment package is pending verification.");
         validateBundle(b);
@@ -109,14 +112,12 @@ export function Launch() {
       <section className="launch-notice">
         <strong>Mainnet deployment</strong>
         <p>
-          Contract deployment requires HYPE for network fees. Before signing, verify the deployment package;
-          public testnet was omitted at your request. This release has not
-          received an independent audit.
+          Review the deployment package and its HYPE fee estimate in your wallet.
+          Signing becomes available after contract verification.
         </p>
         <p>
-          These three requests deploy contracts with{" "}
-          <strong>0 HYPE transferred</strong>. They do not fund an agent, approve
-          tokens or enable trading.
+          The two deployment requests create the Montra executor and agent wallet
+          factory. The only cost at this step is the network fee.
         </p>
       </section>
       {error && (
@@ -126,7 +127,7 @@ export function Launch() {
       )}
       <section className="launch-owner">
         <span>Deployment owner</span>
-        <code>{LAUNCH_OWNER}</code>
+        <code>{ELYSIUM_LAUNCH_OWNER}</code>
         <button
           disabled={busy || !bundle}
           onClick={() =>
@@ -248,7 +249,7 @@ export function Launch() {
                               "This browser cannot safely coordinate signing tabs. Use a current desktop browser.",
                             );
                           await navigator.locks.request(
-                            `loopi-launch:${LAUNCH_OWNER}`,
+                            `runloom-launch:${ELYSIUM_LAUNCH_OWNER}`,
                             async () => {
                               await requestLaunchSignature(
                                 provider(),
@@ -285,7 +286,7 @@ export function Launch() {
           )}
           <footer>
             Package <code>{bundle.bundleId}</code>
-            <a href="/launch/owner-launch.json" download>
+            <a href={deploymentPackage} download>
               Download unsigned package
             </a>
             <p>

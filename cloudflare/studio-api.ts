@@ -13,6 +13,7 @@ import { hasStudioAccess, STUDIO_ACCESS_ERROR } from "../shared/studio-access";
 import { adminRevision, equalRevision } from "../shared/admin-auth";
 import { agentInput } from "../shared/config";
 import { canonical } from "../shared/canonical";
+import { ELYSIUM_LAUNCH_OWNER } from "../shared/verification-policy";
 
 // Structural types keep this adapter testable against the real local D1 runtime.
 export interface Statement {
@@ -152,6 +153,13 @@ export async function studioApi(
         backend: "connected",
       });
     }
+    if (method === "GET" && path === "/api/platform")
+      return response({
+        owner: ELYSIUM_LAUNCH_OWNER,
+        chainId: ELYSIUM_CHAIN_ID,
+        executionEnabled: false,
+        blocker: signingBlockers[1],
+      });
     if (method === "GET" && path === "/api/health") {
       await env.DB.prepare("SELECT 1").first();
       return response({

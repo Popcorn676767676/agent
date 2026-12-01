@@ -1,6 +1,7 @@
 import { expect, it, vi } from "vitest";
 import { getContractAddress, keccak256, toHex, type Hex } from "viem";
-import { LAUNCH_OWNER } from "../shared/verification-policy";
+import { ELYSIUM_LAUNCH_OWNER, LAUNCH_OWNER, launchOwner } from "../shared/verification-policy";
+import { ELYSIUM_CHAIN_ID } from "../shared/network";
 import {
   inspectLaunch,
   prepareLaunchStep,
@@ -9,28 +10,30 @@ import {
   type LaunchBundle,
   type LaunchRecord,
 } from "../src/launch-controller";
-function fixture() {
+function fixture(chainId = 4663, owner = launchOwner(chainId)) {
   const runtime = "0x6001600055" as Hex;
   const payload = {
-    owner: LAUNCH_OWNER,
-    chainId: 4663,
+    owner,
+    chainId,
     readyToSign: true,
     expiresAt: new Date(Date.now() + 86400000).toISOString(),
     notice: "test only",
     maximumGasCostWei: "1000000",
     upstream: {},
-    requests: ["PonsV4Executor", "PonsV4Quoter", "AgentWalletFactory"].map(
+    requests: (chainId === ELYSIUM_CHAIN_ID
+      ? ["MontraExecution", "AgentWalletFactory"]
+      : ["PonsV4Executor", "PonsV4Quoter", "AgentWalletFactory"]).map(
       (name, i) => ({
         name,
         predictedAddress: getContractAddress({
-          from: LAUNCH_OWNER,
+          from: owner,
           nonce: BigInt(i),
         }),
         calldataHash: keccak256("0x6000"),
         expectedRuntimeCodeHash: keccak256(runtime),
         transaction: {
-          from: LAUNCH_OWNER,
-          chainId: "0x1237",
+          from: owner,
+          chainId: toHex(chainId),
           nonce: toHex(i),
           value: "0x0",
           data: "0x6000" as Hex,
@@ -44,7 +47,7 @@ function fixture() {
     ...payload,
     bundleId: keccak256(toHex(JSON.stringify(payload))),
   };
-  let chain = 4663,
+  let chain = chainId,
     nonce = 0,
     firstCode = "0x",
     confirmed = false;
@@ -53,7 +56,7 @@ function fixture() {
       case "eth_chainId":
         return toHex(chain);
       case "eth_accounts":
-        return [LAUNCH_OWNER];
+        return [owner];
       case "eth_blockNumber":
         return "0x100";
       case "eth_getCode":
@@ -95,6 +98,14 @@ function fixture() {
     },
   };
 }
+it("binds both Elysium deployments to its designated owner", async () => {
+  const f = fixture(ELYSIUM_CHAIN_ID);
+  expect(f.bundle.owner).toBe(ELYSIUM_LAUNCH_OWNER);
+  expect(f.bundle.requests).toHaveLength(2);
+  expect(() => validateBundle(f.bundle)).not.toThrow();
+  expect(() => validateBundle(fixture(ELYSIUM_CHAIN_ID, LAUNCH_OWNER).bundle)).toThrow("integrity");
+  await expect(inspectLaunch(f.provider, f.bundle)).resolves.toEqual(["missing", "missing"]);
+});
 it("requires the exact owner, chain, package, nonce and previous confirmed code before signing", async () => {
   const f = fixture();
   validateBundle(f.bundle);

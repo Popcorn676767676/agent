@@ -41,7 +41,7 @@ import {
   entryPointAbi,
   selfFundedAbi,
 } from "../shared/self-funded";
-import { LAUNCH_OWNER } from "../shared/verification-policy";
+import { ELYSIUM_LAUNCH_OWNER } from "../shared/verification-policy";
 import { readiness } from "./readiness";
 import { estimateOwnerFee } from "./owner-fee";
 import {
@@ -229,11 +229,11 @@ export async function createApp(
   });
   app.get("/api/platform", async () => {
     const { ready, manifest } = await elysiumReadiness();
-    if (!manifest) return { chainId: ELYSIUM_CHAIN_ID, executionEnabled: false, blocker: elysiumExecutionBlocker };
+    if (!manifest) return { owner: ELYSIUM_LAUNCH_OWNER, chainId: ELYSIUM_CHAIN_ID, executionEnabled: false, blocker: elysiumExecutionBlocker };
     const client = rpcClient();
     await new PonsAdapter(client).verify(manifest);
     return {
-      owner: LAUNCH_OWNER,
+      owner: ELYSIUM_LAUNCH_OWNER,
       chainId: ELYSIUM_CHAIN_ID,
       operator: manifest.operator,
       gasPayment: "agent-deposit",

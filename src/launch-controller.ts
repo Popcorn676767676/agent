@@ -1,5 +1,5 @@
 import { getContractAddress, keccak256, toHex, type Hex } from "viem";
-import { LAUNCH_OWNER } from "../shared/verification-policy";
+import { launchOwner } from "../shared/verification-policy";
 import { ELYSIUM_CHAIN_ID } from "../shared/network";
 import type { WalletProvider } from "./wallet-network";
 
@@ -35,12 +35,13 @@ const fail = (message: string): never => {
 
 export function validateBundle(bundle: LaunchBundle) {
   const { bundleId, ...payload } = bundle;
+  const owner = launchOwner(bundle.chainId);
   const names = bundle.chainId === ELYSIUM_CHAIN_ID
     ? ["MontraExecution", "AgentWalletFactory"]
     : ["PonsV4Executor", "PonsV4Quoter", "AgentWalletFactory"];
   if (
     keccak256(toHex(JSON.stringify(payload))) !== bundleId ||
-    bundle.owner !== LAUNCH_OWNER ||
+    bundle.owner !== owner ||
     (bundle.chainId !== 4663 && bundle.chainId !== ELYSIUM_CHAIN_ID) ||
     !bundle.readyToSign ||
     bundle.requests.length !== names.length
@@ -58,7 +59,7 @@ export function validateBundle(bundle: LaunchBundle) {
       BigInt(tx.nonce) !== first + BigInt(i) ||
       keccak256(tx.data) !== step.calldataHash ||
       getContractAddress({
-        from: LAUNCH_OWNER,
+        from: owner,
         nonce: BigInt(tx.nonce),
       }).toLowerCase() !== step.predictedAddress.toLowerCase()
     )
@@ -71,7 +72,7 @@ export async function verifyLaunchAccount(provider: WalletProvider, chainId = 46
   const accounts = await provider.request({ method: "eth_accounts" });
   if (
     Number(chain) !== chainId ||
-    accounts[0]?.toLowerCase() !== LAUNCH_OWNER.toLowerCase()
+    accounts[0]?.toLowerCase() !== launchOwner(chainId).toLowerCase()
   )
     fail(`Select ${chainId === ELYSIUM_CHAIN_ID ? "Elysium" : "Robinhood Chain"} ${chainId} and the deployment owner wallet.`);
 }
